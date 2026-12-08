@@ -186,10 +186,6 @@
             </div>
           </div>
         </div>
-        <button id="btnOpenAdmin" class="px-2 py-1.5 rounded-lg bg-royal-800 hover:bg-royal-700 border border-champagne-300/35 text-[11px] text-champagne-200 font-bold flex items-center gap-1 transition">
-          <span id="adminBtnIcon" class="w-3.5 h-3.5 inline-block"></span>
-          <span class="hidden sm:inline">後台</span>
-        </button>
       </div>
     </div>
     <div class="w-full h-[3px] bg-royal-950 overflow-hidden">
@@ -226,7 +222,10 @@
     <!-- ========== 視圖 2：100dvh 零滾動前置動態玩法示範 ========== -->
     <section id="demoView" class="hidden fixed inset-0 z-40 flex flex-col h-[100dvh] w-full overflow-hidden bg-gradient-to-b from-royal-900 via-royal-950 to-[#0A0212]">
       <div class="shrink-0 h-12 px-3 sm:px-5 bg-royal-950/95 border-b border-champagne-300/25 flex items-center justify-between gap-2">
-        <button id="btnDemoBack" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">← 返回大廳</button>
+        <button id="btnDemoBack" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-champagne-300/35 text-xs font-bold text-champagne-100 flex items-center gap-1.5 shrink-0 transition">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+          <span>返回主頁</span>
+        </button>
         <h2 id="demoTitle" class="font-serif text-sm sm:text-base font-bold text-champagne-100 truncate"></h2>
         <span class="px-2.5 py-1 rounded-full bg-champagne-400/20 border border-champagne-300/45 text-[11px] text-champagne-200 font-bold shrink-0">玩法示範</span>
       </div>
@@ -249,7 +248,10 @@
     <section id="gameStageView" class="hidden fixed inset-0 z-40 flex flex-col h-[100dvh] w-full overflow-hidden bg-gradient-to-b from-royal-900 via-royal-950 to-[#0A0212]">
       <div class="shrink-0 h-12 px-2.5 sm:px-5 bg-royal-950/95 border-b border-champagne-300/25 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <button id="btnQuitGame" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white shrink-0 transition">← 離開</button>
+          <button id="btnQuitGame" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-champagne-300/35 text-xs font-bold text-champagne-100 flex items-center gap-1.5 shrink-0 transition">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+            <span>返回主頁</span>
+          </button>
           <h2 id="stageGameTitle" class="font-serif font-bold text-sm sm:text-base text-champagne-100 truncate"></h2>
           <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-sakura-500/30 border border-sakura-300/40 text-[10px] font-bold text-sakura-100 shrink-0">尊榮挑戰</span>
         </div>
@@ -360,7 +362,7 @@
         <div class="text-[11px] text-white/70">本次獲得獎勵積分</div>
         <div class="font-mono text-4xl font-black text-champagne-200 mt-0.5">+<span id="vicScoreRoll">0</span> <span class="text-lg">pt</span></div>
       </div>
-      <button id="btnClaimVictory" class="w-full py-3.5 rounded-2xl btn-gold font-serif font-black text-base tracking-widest shadow-xl">確認領取獎勵</button>
+      <button id="btnClaimVictory" class="w-full py-3.5 rounded-2xl btn-gold font-serif font-black text-base tracking-widest shadow-xl">確認領取並返回主頁</button>
     </div>
   </div>
 
@@ -408,14 +410,14 @@
     </div>
   </div>
 
-  <!-- ========== 彈窗 7：店家後台 PIN 碼驗證 ========== -->
-  <div id="pinModal" class="hidden fixed inset-0 z-[65] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-xs rounded-3xl glass-card p-6 space-y-4 text-center">
-      <h3 class="font-serif text-lg font-bold text-champagne-200">店家後台 PIN 碼驗證</h3>
-      <p class="text-[11px] text-white/70">預設 PIN 碼：8888</p>
-      <input id="inpPin" type="password" inputmode="numeric" maxlength="6" placeholder="請輸入 PIN 碼" class="w-full text-center tracking-[0.4em] font-mono text-lg px-4 py-2.5 rounded-xl bg-royal-950 border border-champagne-300/45 text-white focus:outline-none" />
+  <!-- ========== 彈窗 7：店家後台管理員密碼驗證 ========== -->
+  <div id="pinModal" class="hidden fixed inset-0 z-[80] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-xs rounded-3xl glass-card p-6 space-y-4 text-center border border-champagne-300/50 shadow-2xl">
+      <h3 class="font-serif text-lg font-bold text-champagne-200">店家後台密碼驗證</h3>
+      <p class="text-[11px] text-white/70">請輸入管理員密碼</p>
+      <input id="inpPin" type="password" inputmode="numeric" maxlength="20" placeholder="請輸入管理員密碼" class="w-full text-center tracking-[0.2em] font-mono text-base px-4 py-2.5 rounded-xl bg-royal-950 border border-champagne-300/45 text-white focus:outline-none focus:border-champagne-200" />
       <div class="flex gap-2">
-        <button id="btnPinCancel" class="flex-1 py-2.5 rounded-xl bg-white/10 text-xs font-bold">取消</button>
+        <button id="btnPinCancel" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">取消</button>
         <button id="btnPinSubmit" class="flex-1 py-2.5 rounded-xl btn-gold text-xs font-bold">確認進入</button>
       </div>
     </div>
@@ -482,14 +484,14 @@
 
     /* ==================== 3. 遊戲目錄與預設商業參數 ==================== */
     const GAMES_CATALOG = [
-      { id: 'wheel',   title: '幸運大轉盤', tag: '蓄力物理轉盤', desc: '按住蓄力條控制力道，轉動立體金屬輪盤奪取高分。', detail: '限玩 2 次・按住蓄力放開啟動・最高 45 pt', rules: '按住「按住蓄力」累積力道，放開後轉盤依力道高速旋轉並隨慣性減速，停止於對應格數即獲得該格積分。' },
-      { id: 'chest',   title: '神秘禮物箱', tag: '三輪尊榮開箱', desc: '3 輪 3 選 1 立體珠寶箱博弈，開啟金色光束贏取寶石。', detail: '共 3 輪・每輪 3 選 1 寶箱・最高 45 pt', rules: '每輪從 3 座精雕寶箱中挑選 1 座點擊開啟，有機會開出璀璨玫瑰鑽石大獎或迷霧空箱。' },
-      { id: 'scratch', title: '黃金刮刮樂', tag: '真實金箔刮除', desc: '手指或滑鼠真實刮開香檳金箔，集滿三連珠寶揭曉大獎。', detail: '刮除達 72% 自動揭曉・最高 40 pt', rules: '在金色卡片表面滑動刮除金箔，刮除面積達 72% 後將自動全開並結算三連線珠寶獎勵。' },
-      { id: 'memory',  title: '記憶翻牌',   tag: '24張星光洗牌', desc: '12 組珠寶 3D 翻轉配對，失誤扣 2 秒並觸發星光洗牌。', detail: '24 張牌・80 秒・失誤 -2 秒・最高 60 pt', rules: '開局 2.5 秒記憶全場牌面，翻出相同珠寶配對累積連擊；剩餘 6 組時觸發星光洗牌悄悄交換 2 張未翻開牌。' },
-      { id: 'reflex',  title: '極速反應王', tag: '末段極速挑戰', desc: '40 秒點擊漂移縮小的玫瑰水晶，避開紫荊陷阱。', detail: '40 秒倒數・末段 15 秒加速・最高 55 pt', rules: '3-2-1 倒數後迅速點擊發光珠寶累積連擊，切勿誤點深紫荊棘陷阱（扣分並中斷連擊）。' },
-      { id: 'target',  title: '精準射擊',   tag: '波浪盾牌靶場', desc: '15 發彈藥瞄準波浪移動標靶，閃避橫向穿梭玫瑰盾牌。', detail: '15 發彈藥・45 秒・最高 55 pt', rules: '點擊或觸控發射光束命中紅心獲最高分，若擊中移動中的玫瑰盾牌將被彈開不計分。' },
-      { id: 'slot',    title: '幸運拉霸',   tag: '3D上下滾筒軸', desc: '三軸真實上下高速滾動，支援手動急停鎖定觸發連線。', detail: '3 次拉桿・支援急停鎖定・最高 50 pt', rules: '拉動金桿啟動三軸上下滾動，可點擊「急停鎖定」精準停軸或等待自動回彈停下，三連線獲最高大獎。' },
-      { id: 'crystal', title: '水晶尋寶',   tag: '5×5 深紫礦洞', desc: '14 點體力開採水晶礦脈，雙擊強化晶礦並避開黑曜石。', detail: '5×5 礦洞・14 點體力・最高 60 pt', rules: '點擊礦格開採寶石；金邊強化晶礦需敲擊 2 次獲高分，誤觸暗影黑曜石將額外扣除體力。' }
+      { id: 'wheel',   title: '幸運大轉盤', tag: '蓄力物理轉盤', desc: '按住蓄力條控制力道，轉動立體金屬輪盤奪取高分。', detail: '限玩 2 次・按住蓄力放開啟動', rules: '按住「按住蓄力」累積力道，放開後轉盤依力道高速旋轉並隨慣性減速，停止於對應格數即獲得該格積分。' },
+      { id: 'chest',   title: '神秘禮物箱', tag: '三輪尊榮開箱', desc: '3 輪 3 選 1 立體珠寶箱博弈，開啟金色光束贏取寶石。', detail: '共 3 輪・每輪 3 選 1 寶箱', rules: '每輪從 3 座精雕寶箱中挑選 1 座點擊開啟，有機會開出璀璨玫瑰鑽石大獎或迷霧空箱。' },
+      { id: 'scratch', title: '黃金刮刮樂', tag: '真實金箔刮除', desc: '手指或滑鼠真實刮開香檳金箔，集滿三連珠寶揭曉大獎。', detail: '刮除達 72% 自動揭曉三連大獎', rules: '在金色卡片表面滑動刮除金箔，刮除面積達 72% 後將自動全開並結算三連線珠寶獎勵。' },
+      { id: 'memory',  title: '記憶翻牌',   tag: '24張星光洗牌', desc: '12 組珠寶 3D 翻轉配對，失誤扣 2 秒並觸發星光洗牌。', detail: '24 張牌・80 秒・失誤 -2 秒', rules: '開局 2.5 秒記憶全場牌面，翻出相同珠寶配對累積連擊；剩餘 6 組時觸發星光洗牌悄悄交換 2 張未翻開牌。' },
+      { id: 'reflex',  title: '極速反應王', tag: '末段極速挑戰', desc: '40 秒點擊漂移縮小的玫瑰水晶，避開紫荊陷阱。', detail: '40 秒倒數・末段 15 秒加速', rules: '3-2-1 倒數後迅速點擊發光珠寶累積連擊，切勿誤點深紫荊棘陷阱（扣分並中斷連擊）。' },
+      { id: 'target',  title: '精準射擊',   tag: '波浪盾牌靶場', desc: '15 發彈藥瞄準波浪移動標靶，閃避橫向穿梭玫瑰盾牌。', detail: '15 發彈藥・45 秒・波浪盾牌靶場', rules: '點擊或觸控發射光束命中紅心獲最高分，若擊中移動中的玫瑰盾牌將被彈開不計分。' },
+      { id: 'slot',    title: '幸運拉霸',   tag: '3D上下滾筒軸', desc: '三軸真實上下高速滾動，支援手動急停鎖定觸發連線。', detail: '3 次拉桿・支援急停鎖定', rules: '拉動金桿啟動三軸上下滾動，可點擊「急停鎖定」精準停軸或等待自動回彈停下，三連線獲最高大獎。' },
+      { id: 'crystal', title: '水晶尋寶',   tag: '5×5 深紫礦洞', desc: '14 點體力開採水晶礦脈，雙擊強化晶礦並避開黑曜石。', detail: '5×5 礦洞・14 點體力・雙擊強化礦', rules: '點擊礦格開採寶石；金邊強化晶礦需敲擊 2 次獲高分，誤觸暗影黑曜石將額外扣除體力。' }
     ];
 
     const DEFAULT_TIERS = [
@@ -547,14 +549,20 @@
           const raw = SafeStorage.get(K_SETTINGS);
           if (raw) {
             const p = JSON.parse(raw);
+            let pin = p.pin || '7310168888';
+            if (pin === '8888') {
+              pin = '7310168888';
+              p.pin = pin;
+              SafeStorage.set(K_SETTINGS, JSON.stringify(p));
+            }
             return {
-              pin: p.pin || '8888',
+              pin,
               tiers: Array.isArray(p.tiers) && p.tiers.length === 10 ? p.tiers : JSON.parse(JSON.stringify(DEFAULT_TIERS)),
               gameConfig: Object.assign(JSON.parse(JSON.stringify(DEFAULT_GAME_CONFIG)), p.gameConfig || {})
             };
           }
         } catch {}
-        return { pin: '8888', tiers: JSON.parse(JSON.stringify(DEFAULT_TIERS)), gameConfig: JSON.parse(JSON.stringify(DEFAULT_GAME_CONFIG)) };
+        return { pin: '7310168888', tiers: JSON.parse(JSON.stringify(DEFAULT_TIERS)), gameConfig: JSON.parse(JSON.stringify(DEFAULT_GAME_CONFIG)) };
       },
       saveSettings(s) { SafeStorage.set(K_SETTINGS, JSON.stringify(s)); },
       getMembers() {
@@ -1399,7 +1407,6 @@
         document.getElementById('voucherMedalSlot').innerHTML = SVG_ART.medal;
         document.getElementById('audioBtnIcon').innerHTML = SVG_ART.audio;
         document.getElementById('stageAudioIcon').innerHTML = SVG_ART.audio;
-        document.getElementById('adminBtnIcon').innerHTML = SVG_ART.shield;
         document.getElementById('redeemBtnIcon').innerHTML = SVG_ART.gift;
 
         this.bindEvents();
@@ -1411,6 +1418,26 @@
           document.getElementById('termsModal').classList.remove('hidden');
         } else {
           this.triggerDailyCheckinIfNeeded(false);
+        }
+
+        // 檢查網址是否包含 #admin
+        this.checkAdminHash();
+      },
+
+      clearAdminHash() {
+        try {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        } catch (e) {
+          window.location.hash = '';
+        }
+      },
+
+      checkAdminHash() {
+        if (window.location.hash.toLowerCase() === '#admin') {
+          const inp = document.getElementById('inpPin');
+          inp.value = '';
+          document.getElementById('pinModal').classList.remove('hidden');
+          setTimeout(() => inp.focus(), 60);
         }
       },
 
@@ -1469,13 +1496,11 @@
         grid.innerHTML = GAMES_CATALOG.map(g => {
           const donePts = rec[g.id];
           const done = donePts !== undefined;
-          const cap = this.settings.gameConfig[g.id]?.cap || DEFAULT_GAME_CONFIG[g.id].cap;
           return `
             <div class="rounded-2xl overflow-hidden glass-card flex flex-col justify-between transition hover:border-champagne-200/80 hover:-translate-y-0.5 ${done ? 'opacity-80' : ''}">
               <div class="relative aspect-[16/10] w-full overflow-hidden bg-royal-950">
                 ${SVG_ART['cover_' + g.id]}
                 <div class="absolute inset-0 bg-gradient-to-t from-royal-950 via-royal-950/20 to-transparent pointer-events-none"></div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-royal-950/80 border border-champagne-300/45 text-[10px] font-bold text-champagne-200">最高 +${cap} pt</span>
                 <div class="absolute bottom-2 left-2.5 right-2.5">
                   <div class="text-[10px] text-sakura-200 font-bold">${g.tag}</div>
                   <h3 class="font-serif text-base font-black text-white leading-tight">${g.title}</h3>
@@ -1648,8 +1673,8 @@
         if (tab === 'tiers') {
           box.innerHTML = `
             <div class="flex items-center gap-3 text-xs">
-              <label>後台 PIN 碼：</label>
-              <input id="admPin" value="${this.settings.pin}" class="w-28 px-3 py-1.5 rounded-lg bg-royal-950 border border-champagne-300/40 font-mono" />
+              <label>修改管理密碼：</label>
+              <input id="admPin" type="text" maxlength="20" value="${this.settings.pin}" class="w-40 px-3 py-1.5 rounded-lg bg-royal-950 border border-champagne-300/40 font-mono" />
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
               ${this.settings.tiers.map((t, i) => `
@@ -1658,13 +1683,13 @@
                   <input data-tier-idx="${i}" type="number" value="${t.pts}" class="w-28 px-2.5 py-1 rounded-lg bg-royal-900 border border-champagne-300/35 text-right font-mono" />
                 </div>`).join('')}
             </div>
-            <button id="btnSaveTiers" class="px-5 py-2.5 rounded-xl btn-gold text-xs font-bold">儲存 10 階儲值金與 PIN</button>`;
+            <button id="btnSaveTiers" class="px-5 py-2.5 rounded-xl btn-gold text-xs font-bold">儲存 10 階儲值金與管理密碼</button>`;
           document.getElementById('btnSaveTiers').onclick = () => {
-            this.settings.pin = document.getElementById('admPin').value.trim() || '8888';
+            this.settings.pin = document.getElementById('admPin').value.trim() || '7310168888';
             box.querySelectorAll('[data-tier-idx]').forEach(inp => {
               this.settings.tiers[Number(inp.dataset.tierIdx)].pts = Math.max(100, Number(inp.value) || 2500);
             });
-            LocalDB.saveSettings(this.settings); this.refreshAllUI(); this.toast('已儲存儲值金級距與 PIN 碼');
+            LocalDB.saveSettings(this.settings); this.refreshAllUI(); this.toast('已儲存儲值金級距與管理密碼');
           };
         } else if (tab === 'games') {
           box.innerHTML = `
@@ -1809,30 +1834,63 @@
         };
 
         // 音效控制
-        document.getElementById('btnAudioMenu').onclick = () => { SoundEngine.init(); document.getElementById('audioPopover').classList.toggle('hidden'); };
+        document.getElementById('btnAudioMenu').onclick = (e) => {
+          e.stopPropagation();
+          SoundEngine.init();
+          document.getElementById('audioPopover').classList.toggle('hidden');
+        };
+        document.addEventListener('click', (e) => {
+          const pop = document.getElementById('audioPopover');
+          if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && e.target.id !== 'btnAudioMenu') {
+            pop.classList.add('hidden');
+          }
+        });
+        document.getElementById('chkBgm').onchange = (e) => {
+          SoundEngine.bgmOn = e.target.checked;
+          if (SoundEngine.bgmOn) SoundEngine.init();
+        };
+        document.getElementById('rngBgm').oninput = (e) => {
+          SoundEngine.bgmVol = parseFloat(e.target.value);
+        };
+        document.getElementById('chkSfx').onchange = (e) => {
+          SoundEngine.sfxOn = e.target.checked;
+        };
+        document.getElementById('rngSfx').oninput = (e) => {
+          SoundEngine.sfxVol = parseFloat(e.target.value);
+        };
         document.getElementById('btnStageAudio').onclick = () => {
-          SoundEngine.init(); SoundEngine.bgmOn = !SoundEngine.bgmOn; SoundEngine.sfxOn = SoundEngine.bgmOn;
-          document.getElementById('chkBgm').checked = SoundEngine.bgmOn; document.getElementById('chkSfx').checked = SoundEngine.sfxOn;
-          this.toast(SoundEngine.bgmOn ? '已開啟音樂與音效' : '已靜音');
+          SoundEngine.init();
+          const muteAll = SoundEngine.bgmOn || SoundEngine.sfxOn;
+          SoundEngine.bgmOn = !muteAll;
+          SoundEngine.sfxOn = !muteAll;
+          document.getElementById('chkBgm').checked = SoundEngine.bgmOn;
+          document.getElementById('chkSfx').checked = SoundEngine.sfxOn;
+          document.getElementById('btnStageAudio').classList.toggle('opacity-45', muteAll);
+          this.toast(muteAll ? '已靜音' : '已開啟音樂與音效');
         };
-        document.getElementById('chkBgm').onchange = (e) => { SoundEngine.bgmOn = e.target.checked; if (SoundEngine.bgmOn) SoundEngine.init(); };
-        document.getElementById('chkSfx').onchange = (e) => { SoundEngine.sfxOn = e.target.checked; };
-        document.getElementById('rngBgm').oninput = (e) => { SoundEngine.bgmVol = Number(e.target.value); };
-        document.getElementById('rngSfx').oninput = (e) => { SoundEngine.sfxVol = Number(e.target.value); };
 
-        // 店家後台 PIN
-        document.getElementById('btnOpenAdmin').onclick = () => {
-          document.getElementById('inpPin').value = '';
-          document.getElementById('pinModal').classList.remove('hidden');
+        // 店家後台 #admin 密碼驗證
+        window.addEventListener('hashchange', () => this.checkAdminHash());
+        document.getElementById('btnPinCancel').onclick = () => {
+          document.getElementById('pinModal').classList.add('hidden');
+          this.clearAdminHash();
         };
-        document.getElementById('btnPinCancel').onclick = () => document.getElementById('pinModal').classList.add('hidden');
         document.getElementById('btnPinSubmit').onclick = () => {
           if (document.getElementById('inpPin').value === this.settings.pin) {
             document.getElementById('pinModal').classList.add('hidden');
             this.switchView('adminView'); this.renderAdminTab('tiers');
-          } else this.toast('PIN 碼錯誤（預設 8888）');
+          } else {
+            this.toast('管理員密碼錯誤');
+          }
         };
-        document.getElementById('btnAdminBack').onclick = () => { this.switchView('lobbyView'); this.refreshAllUI(); };
+        document.getElementById('inpPin').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') document.getElementById('btnPinSubmit').click();
+        });
+        document.getElementById('btnAdminBack').onclick = () => {
+          this.clearAdminHash();
+          this.switchView('lobbyView');
+          this.refreshAllUI();
+        };
         document.querySelectorAll('.admin-tab').forEach(b => { b.onclick = () => this.renderAdminTab(b.dataset.adminTab); });
       },
 
