@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CORIN BEAUTY 科琳美容・日式美肌達標賞</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pearl: '#FFF9FA',
+            sakura: { 50: '#FFF5F7', 100: '#FDE8ED', 200: '#F8D7E0', 300: '#F3B8C8', 400: '#E78DA5', 500: '#D46281' },
+            champagne: { 100: '#FCF6E3', 200: '#F3E5AB', 300: '#E5C97B', 400: '#D4AF37', 500: '#B08D22' },
+            royal: { 700: '#582875', 800: '#311447', 900: '#1C0A2B', 950: '#12051C' },
+            plum: '#2A123B',
+          },
+          fontFamily: { serif: ['"Noto Serif TC"', 'serif'], sans: ['"Noto Sans TC"', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+    input, textarea, select { user-select: text; -webkit-user-select: text; }
+    body {
+      background: radial-gradient(circle at top left, #FFF9FA 0%, #FDE8ED 42%, #F6ECF8 78%, #FCF6E3 100%);
+      color: #2A123B; font-family: 'Noto Sans TC', sans-serif; overflow-x: hidden; min-height: 100vh;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.14), 0 4px 14px rgba(231, 141, 165, 0.12);
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(255, 245, 247, 0.86));
+      border: 1px solid rgba(212, 175, 55, 0.36); box-shadow: 0 8px 24px rgba(58, 40, 48, 0.06);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .glass-card:hover:not(.locked-card) {
+      transform: translateY(-4px); border-color: rgba(212, 175, 55, 0.82);
+      box-shadow: 0 16px 34px rgba(212, 175, 55, 0.2), 0 6px 16px rgba(231, 141, 165, 0.16);
+    }
+    .locked-card { background: linear-gradient(145deg, rgba(252, 246, 227, 0.85), rgba(248, 215, 224, 0.45)); border-color: rgba(212, 175, 55, 0.55); opacity: 0.92; }
+    .champagne-bar {
+      background: linear-gradient(90deg, rgba(28, 10, 43, 0.98) 0%, rgba(58, 22, 82, 0.97) 50%, rgba(28, 10, 43, 0.98) 100%);
+      border-bottom: 1.5px solid rgba(212, 175, 55, 0.72); box-shadow: 0 8px 26px rgba(20, 6, 31, 0.28);
+    }
+    .shimmer-btn { position: relative; overflow: hidden; transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease; }
+    .shimmer-btn:not(:disabled)::after {
+      content: ''; position: absolute; top: 0; left: -130%; width: 55%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-22deg); animation: shimmerSweep 3.4s infinite;
+    }
+    .shimmer-btn:not(:disabled):active { transform: scale(0.96); }
+    @keyframes shimmerSweep { 0% { left: -130%; } 38% { left: 160%; } 100% { left: 160%; } }
+    .btn-gold { background: linear-gradient(135deg, #E5C97B 0%, #D4AF37 50%, #B89122 100%); color: #FFF; box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35); }
+    .btn-sakura { background: linear-gradient(135deg, #F3B8C8 0%, #E78DA5 55%, #D46281 100%); color: #FFF; box-shadow: 0 6px 18px rgba(212, 98, 129, 0.3); }
+
+    /* 遊戲舞台深紫奢華底盤 */
+    .stage-arena {
+      background: radial-gradient(circle at 50% 20%, #3E1A59 0%, #210B33 58%, #12051C 100%);
+      border: 2px solid rgba(229, 201, 123, 0.65);
+      box-shadow: inset 0 0 40px rgba(212, 175, 55, 0.18), 0 16px 40px rgba(18, 5, 28, 0.45);
+    }
+
+    /* 3D 翻牌 */
+    .flip-card { perspective: 900px; cursor: pointer; }
+    .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-card-front, .flip-card-back {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 0.9rem; display: flex; align-items: center; justify-content: center;
+    }
+    .flip-card-front {
+      background: linear-gradient(145deg, #3A1754 0%, #1E0A2E 100%);
+      border: 1.5px solid rgba(229, 201, 123, 0.72);
+      box-shadow: inset 0 0 12px rgba(212, 175, 55, 0.25), 0 4px 12px rgba(0,0,0,0.35);
+    }
+    .flip-card-back {
+      background: linear-gradient(145deg, #FFFFFF 0%, #FFF5F7 100%);
+      border: 2px solid #D4AF37; transform: rotateY(180deg);
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.32);
+    }
+    .flip-card.matched .flip-card-back {
+      background: linear-gradient(135deg, #FCF6E3 0%, #FDE8ED 100%);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.75);
+      animation: matchPulse 0.6s ease;
+    }
+    @keyframes matchPulse { 0% { transform: rotateY(180deg) scale(1); } 50% { transform: rotateY(180deg) scale(1.1); } 100% { transform: rotateY(180deg) scale(1); } }
+
+    /* 3D 全息雷射 VIP 獎勵券 */
+    .holo-voucher-wrap { perspective: 1200px; }
+    .holo-voucher {
+      position: relative; background: linear-gradient(135deg, #FFF9EC 0%, #FDE8ED 35%, #F3E5AB 70%, #FFF5F7 100%);
+      border: 2px solid #D4AF37; box-shadow: 0 22px 54px rgba(212, 175, 55, 0.35), 0 0 32px rgba(248, 215, 224, 0.65);
+      animation: voucherEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; overflow: hidden;
+    }
+    .holo-voucher::before {
+      content: ''; position: absolute; inset: -50%;
+      background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.72) 42%, rgba(255,215,230,0.45) 50%, rgba(212,175,55,0.35) 58%, transparent 75%);
+      animation: holoShine 3.6s ease-in-out infinite; pointer-events: none;
+    }
+    @keyframes voucherEnter { 0% { opacity: 0; transform: rotateY(-78deg) scale(0.72) translateY(28px); } 100% { opacity: 1; transform: rotateY(0deg) scale(1) translateY(0); } }
+    @keyframes holoShine { 0%,100% { transform: translateX(-60%) rotate(15deg); } 50% { transform: translateX(60%) rotate(15deg); } }
+    .hanko-stamp {
+      border: 4px solid #C83232; color: #C83232; background: rgba(255, 245, 245, 0.94);
+      animation: stampDrop 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+    @keyframes stampDrop { 0% { opacity: 0; transform: scale(2.8) rotate(-25deg); } 100% { opacity: 0.94; transform: scale(1) rotate(-12deg); } }
+
+    /* 勝利慶祝聖光旋轉與動態文字 */
+    @keyframes spinRays { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .god-rays {
+      background: repeating-conic-gradient(from 0deg, rgba(243,229,171,0.22) 0deg 15deg, transparent 15deg 30deg);
+      animation: spinRays 16s linear infinite;
+    }
+    @keyframes trophyRise {
+      0% { opacity: 0; transform: translateY(60px) scale(0.5); }
+      65% { opacity: 1; transform: translateY(-8px) scale(1.08); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .victory-trophy-anim { animation: trophyRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes kineticPop {
+      0% { opacity: 0; transform: scale(0.6) translateY(16px); }
+      70% { opacity: 1; transform: scale(1.06) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .kinetic-text { animation: kineticPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
+
+    /* 寶箱震動、開蓋與光束 */
+    @keyframes chestShake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-6deg) scale(1.04); } 75% { transform: rotate(6deg) scale(1.04); } }
+    .chest-shaking { animation: chestShake 0.22s ease infinite; }
+    @keyframes floatReward { 0% { opacity: 0; transform: translateY(20px) scale(0.5); } 100% { opacity: 1; transform: translateY(-16px) scale(1.1); } }
+    .reward-float { animation: floatReward 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* 過場淡入與震動 */
+    @keyframes viewFadeIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .view-enter { animation: viewFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes shakeAnim { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    .shake { animation: shakeAnim 0.28s ease; }
+
+    .game-touch-area { touch-action: none; }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col">
+
+  <!-- 背景動態櫻花與微光粒子 -->
+  <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <!-- 勝利與慶祝粒子畫布 -->
+  <canvas id="celebrationCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-[75] hidden"></canvas>
+
+  <!-- ==================== 頂部固定式奢華香檳金積分儀表板 ==================== -->
+  <div id="pointsDashboardBar" class="sticky top-0 z-30 champagne-bar text-white">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="App.goHome()">
+          <div id="brandCrestSlot" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0"></div>
+          <div class="leading-tight">
+            <h1 class="font-serif font-bold text-sm sm:text-base tracking-wider text-champagne-200">CORIN BEAUTY</h1>
+            <p class="text-[10px] text-sakura-200 tracking-widest hidden sm:block">科琳美容・精品美肌獎勵手遊</p>
+          </div>
+        </div>
+
+        <div class="flex-1 max-w-md mx-2 hidden md:block">
+          <div class="flex items-center justify-between text-[11px] mb-1">
+            <span class="text-champagne-200 font-medium">
+              <span id="dashMonthLabelDesktop">本月</span>累積：<strong id="dashPointsDesktop" class="font-mono text-base text-white">0</strong> pt
+            </span>
+            <span id="dashNextTierDesktop" class="text-sakura-200">距離下一階：-- pt</span>
+          </div>
+          <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
+            <div id="dashProgressDesktop" class="h-full bg-gradient-to-r from-sakura-300 via-champagne-300 to-champagne-400 transition-all duration-500 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button onclick="TermsModal.open(false)" title="活動說明"
+            class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-sakura-300/40 text-xs flex items-center gap-1.5 text-sakura-100">
+            <span id="navScrollSlot" class="w-4 h-4 inline-flex items-center justify-center"></span>
+            <span class="hidden lg:inline">活動說明</span>
+          </button>
+
+          <button onclick="App.openRedeemCenter()"
+            class="px-3 py-1.5 rounded-full btn-gold shimmer-btn text-xs font-bold flex items-center gap-1.5 shadow">
+            <span id="navGiftSlot" class="w-4 h-4 inline-flex items-center justify-center"></span>
+            <span>兌換中心</span>
+          </button>
+
+          <button onclick="MemberSystem.openLoginModal()"
+            class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-champagne-300/40 text-xs flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="dashMemberName" class="max-w-[66px] sm:max-w-[96px] truncate font-medium">訪客</span>
+          </button>
+
+          <button onclick="SoundEngine.openSettingsModal()" title="音效與音樂設定"
+            class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs flex items-center gap-1">
+            <span id="audioIconSlot" class="w-4 h-4 inline-flex items-center justify-center"></span>
+          </button>
+
+          <button onclick="AdminPortal.openAuth()" title="店家後台"
+            class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-champagne-300/40 text-xs flex items-center gap-1">
+            <span id="adminShieldSlot" class="w-4 h-4 inline-flex items-center justify-center"></span>
+            <span class="hidden xl:inline text-champagne-200">後台</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-2 pt-1.5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+        <div class="md:hidden w-full">
+          <div class="flex items-center justify-between text-[11px] mb-1">
+            <span class="text-champagne-200"><span id="dashMonthLabelMobile">本月</span>：<strong id="dashPointsMobile" class="font-mono text-sm text-white">0</strong> pt</span>
+            <span id="dashNextTierMobile" class="text-sakura-200">距離下一階：-- pt</span>
+          </div>
+          <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+            <div id="dashProgressMobile" class="h-full bg-gradient-to-r from-sakura-300 via-champagne-300 to-champagne-400 transition-all duration-500 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full text-[11px]">
+          <button onclick="CheckInSystem.openModal(false)"
+            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sakura-500/35 hover:bg-sakura-500/55 border border-sakura-300/60 text-white font-bold">
+            <span class="w-2 h-2 rounded-full bg-champagne-300 animate-pulse"></span>
+            <span id="dashStreakText">連續登入 0 / 30 日</span>
+          </button>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-champagne-400/20 border border-champagne-300/40 text-champagne-200">
+            <span id="navClockSlot" class="w-3.5 h-3.5 inline-flex items-center justify-center"></span>
+            <span id="dashCountdownText">距下月 1 號歸零剩 -- 天</span>
+          </span>
+          <span class="text-sakura-200/95">次月 10 日前預約・美容師現場兌換</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 視圖 1：主頁面大廳 ==================== -->
+  <main id="lobbyView" class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:py-7 space-y-5 view-enter">
+    <div id="prevMonthBanner" class="hidden glass-panel rounded-3xl p-4 sm:p-5 border-2 border-champagne-400 bg-gradient-to-r from-champagne-100/90 via-white/95 to-sakura-50/90 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+      <div class="flex items-center gap-3">
+        <div id="prevMedalSlot" class="w-12 h-12 shrink-0"></div>
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">限時兌換中</span>
+          <h3 class="font-serif font-bold text-sm sm:text-base text-plum" id="prevMonthBannerTitle">上月結算待兌換專區</h3>
+          <p class="text-xs text-plum/80 mt-0.5" id="prevMonthBannerDesc"></p>
+        </div>
+      </div>
+      <button onclick="App.openRedeemCenter('prev')" class="w-full sm:w-auto px-5 py-2.5 rounded-2xl btn-gold shimmer-btn text-xs sm:text-sm font-bold shrink-0">
+        前往兌換上月儲值金 →
+      </button>
+    </div>
+
+    <div class="glass-panel rounded-3xl p-5 sm:p-6 text-center relative overflow-hidden">
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-2.5">
+        <span class="px-3 py-1 rounded-full bg-sakura-100/90 border border-sakura-300/60 text-sakura-500 text-xs font-medium">
+          CORIN BEAUTY 儲值金贈送 $100～$1,000（10 等級）
+        </span>
+        <span class="px-3 py-1 rounded-full bg-champagne-100/90 border border-champagne-300/70 text-champagne-500 text-xs font-bold">
+          8 款精品手遊全破再贈 +100 pt 全勤加成
+        </span>
+        <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>單機測試模式 (Local)</span>
+        </span>
+      </div>
+      <h2 class="font-serif text-xl sm:text-3xl font-bold text-plum mb-1.5">
+        精選 8 款精品獎勵手遊・達標累積尊榮儲值金
+      </h2>
+      <p class="text-xs sm:text-sm text-plum/75 max-w-2xl mx-auto mb-5">
+        每款遊戲皆具備獨立視覺場景、真實物理手感與 3 段實質難度差異。每日限玩 1 次，達標後於<strong class="text-sakura-500">次月 10 日前預約並由美容師現場核銷</strong>。
+      </p>
+
+      <!-- 全域難度選擇器 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-4xl mx-auto">
+        <button onclick="App.setDifficulty('easy')" id="diff-easy" class="diff-btn rounded-2xl p-3 text-left border-2 transition-all duration-200 flex items-center gap-3">
+          <div id="diffIconEasy" class="w-11 h-11 shrink-0"></div>
+          <div class="min-w-0 flex-1">
+            <div class="font-serif font-bold text-sm sm:text-base text-plum">溫柔入門</div>
+            <div class="text-[11px] text-champagne-500 font-bold">寬鬆次數 / 速度・上限 60 pt</div>
+          </div>
+        </button>
+        <button onclick="App.setDifficulty('medium')" id="diff-medium" class="diff-btn rounded-2xl p-3 text-left border-2 transition-all duration-200 flex items-center gap-3">
+          <div id="diffIconMedium" class="w-11 h-11 shrink-0"></div>
+          <div class="min-w-0 flex-1">
+            <div class="font-serif font-bold text-sm sm:text-base text-plum">閃耀進階</div>
+            <div class="text-[11px] text-champagne-500 font-bold">標準挑戰・上限 95 pt</div>
+          </div>
+        </button>
+        <button onclick="App.setDifficulty('hard')" id="diff-hard" class="diff-btn rounded-2xl p-3 text-left border-2 transition-all duration-200 flex items-center gap-3">
+          <div id="diffIconHard" class="w-11 h-11 shrink-0"></div>
+          <div class="min-w-0 flex-1">
+            <div class="font-serif font-bold text-sm sm:text-base text-plum">女神挑戰</div>
+            <div class="text-[11px] text-champagne-500 font-bold">極速高倍率・上限 140 pt</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-2xl bg-white/85 border border-champagne-300/60 text-xs sm:text-sm">
+        <span class="text-plum/70">今日已完成：<strong id="todayPlayedCount" class="text-champagne-500 font-mono">0 / 8</strong> 款遊戲</span>
+        <span class="text-sakura-300">|</span>
+        <span class="text-plum/70">今日已獲積分：<strong id="todayEarnedPoints" class="text-sakura-500 font-mono">+0</strong> pt</span>
+        <span id="todayBonusBadge" class="hidden px-2 py-0.5 rounded-full bg-champagne-400 text-white text-[11px] font-bold">全勤 +100 pt 已領取</span>
+      </div>
+    </div>
+
+    <!-- 8 款精品手遊卡片網格 -->
+    <div id="gameGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+  </main>
+
+  <!-- ==================== 視圖 2：遊戲開始與規則／難度設定畫面 ==================== -->
+  <section id="introView" class="hidden relative z-10 flex-1 w-full max-w-2xl mx-auto px-4 py-6 view-enter">
+    <div class="stage-arena rounded-3xl p-5 sm:p-7 text-white space-y-5 relative overflow-hidden">
+      <div class="flex items-center justify-between gap-2 border-b border-champagne-300/25 pb-3">
+        <div class="flex items-center gap-3">
+          <div id="introIconSlot" class="w-14 h-14 shrink-0"></div>
+          <div>
+            <p class="text-[10px] tracking-[0.25em] text-champagne-300 font-bold uppercase">CORIN BEAUTY ARCADE</p>
+            <h2 id="introGameTitle" class="font-serif text-xl sm:text-2xl font-bold text-white">遊戲名稱</h2>
+          </div>
+        </div>
+        <button onclick="App.goHome()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-champagne-100">
+          ← 返回大廳
+        </button>
+      </div>
+
+      <div class="rounded-2xl p-4 bg-white/10 border border-champagne-300/30 space-y-2">
+        <div class="text-xs font-bold text-champagne-300 tracking-wider">玩法規則與手感特色</div>
+        <p id="introRuleText" class="text-xs sm:text-sm text-sakura-100 leading-relaxed"></p>
+      </div>
+
+      <!-- 獨立難度選擇（同步全域並立即顯示實質差異） -->
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-champagne-300 tracking-wider">選擇本次挑戰難度（實質影響玩法與積分上限）</div>
+        <div class="grid grid-cols-3 gap-2.5" id="introDiffGrid"></div>
+        <p id="introDiffDetail" class="text-xs text-champagne-200 bg-black/25 rounded-xl px-3.5 py-2 border border-champagne-400/30"></p>
+      </div>
+
+      <button onclick="App.launchRealGame()" class="w-full py-4 rounded-2xl btn-gold shimmer-btn font-serif font-bold text-base sm:text-lg tracking-widest shadow-xl">
+        開始正式挑戰 →
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 視圖 3：精品手遊正式舞台 ==================== -->
+  <section id="gameStageView" class="hidden relative z-10 flex-1 w-full max-w-3xl mx-auto px-3 sm:px-4 py-4 sm:py-6 view-enter">
+    <div class="stage-arena rounded-3xl p-4 sm:p-5 text-white space-y-3.5">
+      <!-- 頂部 HUD -->
+      <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
+        <div class="flex items-center gap-2.5">
+          <button onclick="App.goHome()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-champagne-100">
+            ← 主選單
+          </button>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span id="stageDiffBadge" class="px-2 py-0.5 rounded-full bg-champagne-400/25 border border-champagne-300/50 text-champagne-200 text-[10px] font-bold">溫柔入門</span>
+              <span id="stageExtraBadge" class="px-2 py-0.5 rounded-full bg-sakura-500/30 border border-sakura-300/40 text-sakura-100 text-[10px] font-bold">READY</span>
+            </div>
+            <h2 id="stageGameTitle" class="font-serif text-base sm:text-lg font-bold text-white leading-tight mt-0.5">遊戲標題</h2>
+          </div>
+        </div>
+        <div class="text-right">
+          <div id="stageScoreDisplay" class="font-mono text-xl sm:text-2xl font-black text-champagne-300 leading-none">0 pt</div>
+          <div id="stageSubMetric" class="text-[11px] font-mono text-sakura-200 mt-0.5">--</div>
+        </div>
+      </div>
+
+      <!-- 動態進度條 -->
+      <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+        <div id="stageProgressBar" class="h-full bg-gradient-to-r from-sakura-400 via-champagne-300 to-champagne-400 transition-all duration-200 rounded-full" style="width: 0%"></div>
+      </div>
+
+      <!-- 遊戲核心互動容器 -->
+      <div id="gameContainer" class="w-full min-h-[410px] rounded-2xl bg-royal-950/60 border border-champagne-300/30 shadow-inner flex items-center justify-center overflow-hidden relative"></div>
+
+      <p id="stageHint" class="text-center text-xs text-sakura-200/90 font-medium"></p>
+    </div>
+  </section>
+
+  <!-- ==================== 視圖 4：頂級中獎慶祝儀式（全螢幕聖光 + 3D 獎盃 + 粒子爆發） ==================== -->
+  <div id="victoryModal" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 bg-royal-950/90 backdrop-blur-md overflow-hidden">
+    <!-- 旋轉金色聖光 -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+      <div class="w-[150vmax] h-[150vmax] god-rays opacity-75"></div>
+    </div>
+
+    <div class="relative z-10 max-w-md w-full text-center space-y-4">
+      <!-- 3D 榮耀獎盃/寶箱 -->
+      <div id="victoryTrophySlot" class="w-32 h-32 mx-auto victory-trophy-anim drop-shadow-[0_0_28px_rgba(212,175,55,0.85)]"></div>
+
+      <div class="kinetic-text space-y-1">
+        <p class="text-xs tracking-[0.35em] text-champagne-300 font-bold uppercase">VICTORY & REWARD</p>
+        <h2 id="victoryHeadline" class="font-serif text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-champagne-100 via-champagne-300 to-sakura-200">
+          挑戰榮耀達標！
+        </h2>
+        <p id="victoryGameSub" class="text-xs text-sakura-200"></p>
+      </div>
+
+      <div class="rounded-3xl p-5 bg-gradient-to-b from-royal-800/90 to-royal-950/95 border-2 border-champagne-400 shadow-[0_0_40px_rgba(212,175,55,0.35)] space-y-2 kinetic-text">
+        <div class="text-xs text-champagne-200 font-bold">本次獲得可兌換儲值金積分</div>
+        <div id="victoryEarnedRoll" class="font-mono text-5xl font-black text-champagne-300 drop-shadow">+0 pt</div>
+        <div id="victoryStatsLine" class="text-xs text-sakura-200/90"></div>
+        <div id="victoryFullBonus" class="hidden inline-block mt-1 px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold">
+          今日 8 款全破！額外加贈 +100 pt 全勤獎金
+        </div>
+        <div class="text-xs text-white/80 pt-2.5 mt-2 border-t border-champagne-300/25">
+          本月累積總積分：<strong id="victoryTotalPts" class="font-mono text-base text-champagne-200">0 pt</strong>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <button onclick="VictoryCeremony.claimAndHome()" class="py-3.5 rounded-2xl btn-gold shimmer-btn font-serif font-bold text-base tracking-wider shadow-xl">
+          確認領取獎勵
+        </button>
+        <button onclick="VictoryCeremony.claimAndRedeem()" class="py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-champagne-300/60 text-champagne-100 font-bold text-sm">
+          領取並前往兌換中心
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 視圖 5：音效與音樂設定彈窗 ==================== -->
+  <div id="audioSettingsModal" class="fixed inset-0 z-[65] hidden flex items-center justify-center p-4 bg-royal-950/75 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl p-6 max-w-sm w-full border-2 border-champagne-300 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-sakura-200 pb-3">
+        <h3 class="font-serif text-lg font-bold text-plum">音樂與音效設定</h3>
+        <button onclick="SoundEngine.closeSettingsModal()" class="text-xs font-bold text-plum/60 hover:text-plum">關閉</button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="rounded-2xl p-3.5 bg-sakura-50/90 border border-sakura-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold text-plum">背景音樂 (BGM)</span>
+            <button id="bgmToggleBtn" onclick="SoundEngine.toggleBGM()" class="px-3 py-1 rounded-full text-xs font-bold btn-gold">開啟中</button>
+          </div>
+          <input id="bgmVolSlider" type="range" min="0" max="100" value="65" oninput="SoundEngine.setBGMVolume(this.value)" class="w-full accent-[#D4AF37]" />
+        </div>
+
+        <div class="rounded-2xl p-3.5 bg-champagne-100/60 border border-champagne-300/70 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold text-plum">遊戲互動音效 (SFX)</span>
+            <button id="sfxToggleBtn" onclick="SoundEngine.toggleSFX()" class="px-3 py-1 rounded-full text-xs font-bold btn-gold">開啟中</button>
+          </div>
+          <input id="sfxVolSlider" type="range" min="0" max="100" value="80" oninput="SoundEngine.setSFXVolume(this.value)" class="w-full accent-[#D4AF37]" />
+        </div>
+      </div>
+
+      <button onclick="SoundEngine.closeSettingsModal()" class="w-full py-3 rounded-2xl btn-gold font-bold text-sm">完成設定</button>
+    </div>
+  </div>
+
+  <!-- ==================== 活動條款、登入、連續簽到、兌換中心、3D獎勵券、後台 ==================== -->
+  <div id="termsModal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-3 sm:p-5 bg-royal-950/80 backdrop-blur-md overflow-y-auto">
+    <div class="glass-panel rounded-3xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden border-2 border-champagne-400 shadow-2xl my-auto">
+      <div class="p-4 sm:p-5 bg-gradient-to-r from-royal-900 via-royal-800 to-royal-900 text-white text-center border-b border-champagne-400/60 flex flex-col items-center">
+        <div id="termsCrestSlot" class="w-14 h-14 mb-1.5"></div>
+        <p class="text-[10px] tracking-[0.28em] text-champagne-300 font-bold uppercase mb-0.5">CORIN BEAUTY VIP RULES</p>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-champagne-100">科琳美容・活動須知與兌換條款</h2>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-3 bg-pearl/90">
+        <div class="rounded-2xl p-3.5 bg-white border border-champagne-300/70">
+          <div class="text-xs sm:text-sm font-serif font-bold text-plum mb-2">① 儲值金贈送 $100～$1,000（共 10 等級）</div>
+          <div id="termsTierPreviewGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-center"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="rounded-2xl p-3 bg-sakura-50/90 border border-sakura-200">
+            <div class="font-bold text-plum mb-1">② 連續登入簽到獎勵</div>
+            <p class="text-plum/80">每日登入獲得 <strong class="text-champagne-500">+3 點</strong>；連續第 <strong class="text-sakura-500">10 / 20 / 30 日</strong> 額外加贈 <strong class="text-champagne-500">+20 點</strong>，最長累積 30 日。</p>
+          </div>
+          <div class="rounded-2xl p-3 bg-champagne-100/70 border border-champagne-300/70">
+            <div class="font-bold text-plum mb-1">③ 每月 1 號重新累計</div>
+            <p class="text-plum/80">每款遊戲每日限玩 1 次；每月 <strong class="text-rose-600">1 號 00:00</strong> 當月積分自動歸零重新累計。</p>
+          </div>
+          <div class="rounded-2xl p-3 bg-rose-50/95 border-2 border-rose-300 sm:col-span-2">
+            <div class="font-bold text-rose-700 mb-1">④ 現場預約與美容師核銷規範（重要）</div>
+            <p class="text-plum/90 font-medium">所有點數與儲值金兌換，皆需於<strong class="text-rose-600">次月 10 日前來店現場預約操作並由美容師核銷兌換</strong>，逾期視同自動失效。</p>
+          </div>
+        </div>
+      </div>
+      <div class="p-4 sm:p-5 bg-white border-t border-sakura-200">
+        <div id="termsConsentBox">
+          <label class="flex items-start gap-2.5 cursor-pointer p-2.5 rounded-xl bg-sakura-50/80 border border-sakura-200">
+            <input id="termsCheckbox" type="checkbox" onchange="TermsModal.onCheckChange()" class="mt-0.5 w-4 h-4 accent-[#D4AF37]" />
+            <span class="text-xs sm:text-sm font-medium text-plum">我已詳閱並同意以上活動規則（僅首次勾選，後續登入不再跳出）</span>
+          </label>
+          <button id="termsConfirmBtn" disabled onclick="TermsModal.confirmAndProceed()" class="mt-3 w-full py-3.5 rounded-2xl btn-gold shimmer-btn font-serif font-bold text-sm sm:text-base opacity-45 cursor-not-allowed">
+            確認並前往登入 →
+          </button>
+        </div>
+        <button id="termsCloseOnlyBtn" onclick="TermsModal.close()" class="hidden w-full py-3 rounded-2xl btn-gold font-bold text-sm">我了解了，關閉說明</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="memberLoginModal" class="fixed inset-0 z-40 hidden flex items-center justify-center p-4 bg-plum/55 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl p-6 sm:p-7 max-w-md w-full border-2 border-champagne-300 shadow-2xl">
+      <div class="text-center mb-4">
+        <div id="loginCrestSlot" class="w-14 h-14 mx-auto mb-2"></div>
+        <h2 class="font-serif text-2xl font-bold text-plum">會員登入 / 快速註冊</h2>
+      </div>
+      <div class="space-y-3 mb-4">
+        <input id="loginPhoneInput" type="tel" maxlength="12" placeholder="手機號碼（例如：0912345678）" class="w-full px-4 py-2.5 rounded-xl bg-white border border-sakura-200 font-mono text-sm" />
+        <input id="loginNameInput" type="text" maxlength="16" placeholder="會員暱稱（例如：櫻花小仙女）" class="w-full px-4 py-2.5 rounded-xl bg-white border border-sakura-200 text-sm" />
+        <p id="loginErrorMsg" class="text-xs text-rose-600 font-medium h-4"></p>
+      </div>
+      <div class="space-y-2.5">
+        <button onclick="MemberSystem.submitLogin()" class="w-full py-3 rounded-2xl btn-gold shimmer-btn font-bold text-sm">登入 / 啟用會員積分帳戶</button>
+        <button onclick="MemberSystem.useGuestAccount()" class="w-full py-2.5 rounded-2xl bg-sakura-50 border border-sakura-200 text-plum text-xs font-bold">使用訪客測試模式</button>
+        <button onclick="MemberSystem.closeLoginModal()" class="w-full text-xs text-plum/60 py-1">暫時關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="checkinModal" class="fixed inset-0 z-[55] hidden flex items-center justify-center p-4 bg-royal-950/75 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl w-full max-w-lg overflow-hidden border-2 border-champagne-400 shadow-2xl">
+      <div class="p-5 bg-gradient-to-r from-royal-900 via-royal-800 to-royal-900 text-white text-center border-b border-champagne-400/60">
+        <div id="checkinMedalSlot" class="w-16 h-16 mx-auto mb-1.5"></div>
+        <h2 id="checkinTitle" class="font-serif text-xl sm:text-2xl font-bold text-champagne-100">連續登入簽到獎勵</h2>
+        <p class="text-xs text-sakura-200 mt-1">每日 +3 pt・連續第 10／20／30 日額外加贈 +20 pt</p>
+      </div>
+      <div class="p-5 space-y-4 bg-pearl/95">
+        <div class="rounded-2xl p-4 bg-champagne-100/60 border border-champagne-300 text-center">
+          <div class="text-xs font-bold text-plum/70" id="checkinRewardLabel">本次簽到獲得積分</div>
+          <div class="flex items-baseline justify-center gap-2 my-1">
+            <span id="checkinDeltaPts" class="font-mono text-4xl font-black text-champagne-500">+3 pt</span>
+            <span id="checkinMilestoneTag" class="hidden px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-bold">里程碑 +20 pt</span>
+          </div>
+          <div class="text-xs text-plum/80 pt-2 border-t border-champagne-200">本月累積總積分：<strong id="checkinTotalRoll" class="font-mono text-base text-plum">0</strong> pt</div>
+        </div>
+        <div class="rounded-2xl p-3.5 bg-white border border-sakura-200 space-y-2">
+          <div class="flex justify-between text-xs"><span class="font-bold text-plum">連續簽到進度</span><span id="checkinDayCounter" class="font-mono font-bold text-champagne-500">第 1 / 30 日</span></div>
+          <div class="w-full h-2.5 bg-sakura-100 rounded-full overflow-hidden"><div id="checkinProgressBar" class="h-full bg-gradient-to-r from-sakura-400 to-champagne-400 transition-all duration-700" style="width: 3%"></div></div>
+          <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+            <div id="msNode10" class="rounded-xl p-1.5 border border-sakura-200">第 10 日 +20pt</div>
+            <div id="msNode20" class="rounded-xl p-1.5 border border-sakura-200">第 20 日 +20pt</div>
+            <div id="msNode30" class="rounded-xl p-1.5 border border-sakura-200">第 30 日 +20pt</div>
+          </div>
+        </div>
+        <button onclick="CheckInSystem.closeModal()" class="w-full py-3.5 rounded-2xl btn-gold shimmer-btn font-serif font-bold text-sm">收下積分，開始今日挑戰 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="redeemCenterModal" class="fixed inset-0 z-40 hidden flex items-center justify-center p-3 sm:p-5 bg-royal-950/70 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden border-2 border-champagne-300 shadow-2xl">
+      <div class="p-4 sm:p-5 bg-gradient-to-r from-royal-900 via-royal-800 to-royal-900 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="rcMedalSlot" class="w-12 h-12 shrink-0"></div>
+          <div>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-champagne-200">CORIN BEAUTY 儲值金兌換中心</h2>
+            <p class="text-xs text-sakura-200">會員：<span id="rcMemberName" class="font-bold text-white"></span> ・ <span id="rcMonthLabel">本月</span>可用：<strong id="rcAvailablePts" class="font-mono text-champagne-300 text-sm">0</strong> pt</p>
+          </div>
+        </div>
+        <button onclick="App.closeRedeemCenter()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold">關閉</button>
+      </div>
+      <div class="flex flex-wrap border-b border-sakura-200 bg-white/85 px-4 pt-3 gap-1.5">
+        <button onclick="App.switchRedeemTab('catalog')" id="rcTab-catalog" class="px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-champagne-400 text-plum bg-white">本月儲值金兌換</button>
+        <button onclick="App.switchRedeemTab('prev')" id="rcTab-prev" class="px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-bold text-plum/60">上月結算專區</button>
+        <button onclick="App.switchRedeemTab('myVouchers')" id="rcTab-myVouchers" class="px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-bold text-plum/60">我的已兌換獎勵券</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-3" id="redeemCenterBody"></div>
+    </div>
+  </div>
+
+  <div id="voucherModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-plum/60 backdrop-blur-md overflow-y-auto">
+    <div class="holo-voucher-wrap w-full max-w-md my-auto">
+      <div class="holo-voucher rounded-3xl p-6 sm:p-7 text-center relative">
+        <div id="voucherTrophySlot" class="w-16 h-16 mx-auto -mt-1 mb-2"></div>
+        <p class="text-xs tracking-[0.25em] text-champagne-500 font-bold uppercase mb-1">VIP STORED-VALUE VOUCHER</p>
+        <h2 class="font-serif text-2xl font-black text-plum mb-3">尊榮儲值金兌換券</h2>
+        <div class="bg-white/92 rounded-2xl p-4 border border-champagne-300/80 mb-4 relative">
+          <div class="text-xs text-sakura-500 font-bold mb-1" id="vBadge"></div>
+          <div class="font-serif text-2xl font-black text-plum mb-1" id="vTitle"></div>
+          <div class="text-xs text-plum/75 mb-2" id="vDesc"></div>
+          <div class="inline-flex gap-1.5 px-3 py-1 rounded-full bg-champagne-100 text-champagne-500 text-xs font-bold"><span id="vCost"></span><span>•</span><span id="vAccMonth"></span></div>
+          <div id="hankoStampEl" class="hidden hanko-stamp absolute -top-3 -right-2 w-24 h-24 rounded-full flex flex-col items-center justify-center font-serif font-black pointer-events-none">
+            <span class="text-xs">CORIN</span><span class="text-base border-y border-red-600/60 my-0.5">已核銷</span><span class="text-[10px]">兌換完成</span>
+          </div>
+        </div>
+        <div class="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2 mb-3 text-left text-[11px] text-rose-700 font-bold">
+          有效兌換期限：<span id="vDeadline" class="font-mono"></span>（須預約由美容師現場核銷）
+        </div>
+        <div class="flex justify-between text-[11px] text-plum/75 bg-sakura-50 rounded-xl px-3.5 py-2 mb-4 border border-sakura-200">
+          <div class="text-left"><span id="vSerial" class="font-mono font-bold text-plum block"></span><span id="vMember" class="text-[10px]"></span></div>
+          <div class="text-right"><span id="vTimestamp" class="font-mono"></span></div>
+        </div>
+        <div class="space-y-2">
+          <button id="voucherRedeemBtn" onclick="App.stampCurrentVoucher()" class="w-full py-3.5 rounded-2xl btn-gold shimmer-btn font-serif font-bold text-base">美容師現場核銷蓋章</button>
+          <button onclick="App.closeVoucherModal()" class="w-full py-2.5 rounded-2xl bg-white/85 border border-sakura-300 text-plum font-medium text-sm">關閉獎勵券</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 店家後台驗證與管理系統 -->
+  <section id="adminAuthView" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-plum/55 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center border-2 border-champagne-300 shadow-2xl">
+      <div id="authShieldSlot" class="w-16 h-16 mx-auto mb-3"></div>
+      <h2 class="font-serif text-2xl font-bold text-plum mb-1">店家後台驗證</h2>
+      <p class="text-xs text-plum/70 mb-4">請輸入管理員 PIN 碼（預設：<span class="font-mono font-bold text-champagne-500">8888</span>）</p>
+      <input id="adminPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="輸入 PIN 碼" class="w-full text-center font-mono text-2xl tracking-[0.4em] px-4 py-3 rounded-2xl bg-white border-2 border-sakura-200 mb-3" />
+      <p id="adminPinError" class="text-xs text-rose-600 h-4 mb-3"></p>
+      <div class="flex gap-2.5">
+        <button onclick="AdminPortal.closeAuth()" class="px-5 py-3 rounded-2xl bg-white border border-sakura-200 text-plum text-sm">取消</button>
+        <button onclick="AdminPortal.verifyPin()" class="flex-1 py-3 rounded-2xl btn-gold font-bold text-sm">進入後台</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="adminPortalView" class="hidden relative z-30 min-h-screen w-full bg-pearl/95">
+    <div class="sticky top-0 z-30 bg-gradient-to-r from-royal-900 via-royal-800 to-royal-900 text-white shadow-lg">
+      <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="adminCrestSlot" class="w-10 h-10 shrink-0"></div>
+          <h2 class="font-serif font-bold text-base sm:text-lg text-champagne-200">CORIN BEAUTY 店家後台管理系統</h2>
+        </div>
+        <button onclick="AdminPortal.exitPortal()" class="px-4 py-2 rounded-xl bg-white/15 border border-white/25 text-xs sm:text-sm font-medium">← 返回顧客大廳</button>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+      <div class="flex flex-wrap gap-2 border-b border-sakura-200 pb-3">
+        <button onclick="AdminPortal.switchTab('prizes')" id="tabBtn-prizes" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold">1. 10 等級儲值金</button>
+        <button onclick="AdminPortal.switchTab('members')" id="tabBtn-members" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold">2. 會員、測試工具與核銷</button>
+      </div>
+      <div id="adminTab-prizes" class="space-y-4">
+        <div class="flex justify-between items-center">
+          <h3 class="font-serif font-bold text-lg text-plum">10 等級儲值金門檻 ($100–$1,000)</h3>
+          <button onclick="AdminPortal.resetPrizes()" class="px-4 py-2 rounded-xl bg-sakura-100 text-plum text-xs font-bold">恢復預設</button>
+        </div>
+        <div id="adminPrizeList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <div class="flex justify-end"><button onclick="AdminPortal.savePrizes()" class="px-6 py-2.5 rounded-xl btn-gold font-bold text-sm">儲存設定</button></div>
+      </div>
+      <div id="adminTab-members" class="hidden space-y-6">
+        <div class="glass-panel rounded-2xl p-4 overflow-x-auto space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-serif font-bold text-lg text-plum">單機測試快捷工具</h3>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="AdminPortal.simulateNextDayLogin()" class="px-3.5 py-2 rounded-xl btn-gold text-xs font-bold">模擬明日登入 (+1日)</button>
+              <button onclick="AdminPortal.resetFirstTimeTerms()" class="px-3.5 py-2 rounded-xl bg-sakura-100 border border-sakura-300 text-plum text-xs font-bold">重置首次條款</button>
+              <button id="clearLocalDataBtn" onclick="AdminPortal.clearAllLocalData()" class="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-xs font-bold">清空本機資料</button>
+            </div>
+          </div>
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead><tr class="border-b border-sakura-200 text-xs text-plum/70"><th class="py-2">會員</th><th class="py-2">本月積分</th><th class="py-2">上月結算</th><th class="py-2">連續簽到</th><th class="py-2">今日已玩</th><th class="py-2">操作</th></tr></thead>
+            <tbody id="adminMembersBody" class="divide-y divide-sakura-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 overflow-x-auto">
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="font-serif font-bold text-lg text-plum">儲值金核銷紀錄</h3>
+            <button onclick="AdminPortal.exportCSV()" class="px-4 py-2 rounded-xl btn-gold text-xs font-bold">匯出 CSV</button>
+          </div>
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead><tr class="border-b border-sakura-200 text-xs text-plum/70"><th class="py-2">時間</th><th class="py-2">序號</th><th class="py-2">會員</th><th class="py-2">獎項</th><th class="py-2">期限</th><th class="py-2">狀態</th></tr></thead>
+            <tbody id="redemptionLogBody" class="divide-y divide-sakura-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toastEl" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[85] px-5 py-2.5 rounded-full bg-plum/95 text-white text-xs sm:text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script>
+    /* ==========================================================================
+       1. CORIN BEAUTY 精品 3D SVG 圖示庫（零 Emoji，多層次金屬與寶石光影）
+       ========================================================================== */
+    function makeAppIconSVG(idPrefix, innerMarkup, glowColor = '#E17896') {
+      return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="w-full h-full">
+        <defs>
+          <linearGradient id="${idPrefix}-frame" x1="10%" y1="8%" x2="90%" y2="92%">
+            <stop offset="0%" stop-color="#FFF6E0"/><stop offset="32%" stop-color="#E4BF82"/><stop offset="60%" stop-color="#8F652D"/><stop offset="88%" stop-color="#F2D49E"/><stop offset="100%" stop-color="#6A4619"/>
+          </linearGradient>
+          <radialGradient id="${idPrefix}-bg" cx="28%" cy="24%" r="78%">
+            <stop offset="0%" stop-color="#582875"/><stop offset="55%" stop-color="#29103D"/><stop offset="100%" stop-color="#12051C"/>
+          </radialGradient>
+          <linearGradient id="${idPrefix}-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFF8E5"/><stop offset="45%" stop-color="#E5BE7C"/><stop offset="100%" stop-color="#9B6E32"/>
+          </linearGradient>
+          <linearGradient id="${idPrefix}-rose" x1="15%" y1="10%" x2="85%" y2="90%">
+            <stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#FAD4E0"/><stop offset="75%" stop-color="#E589A6"/><stop offset="100%" stop-color="#9E3A5E"/>
+          </linearGradient>
+          <linearGradient id="${idPrefix}-ice" x1="15%" y1="10%" x2="85%" y2="90%">
+            <stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#C8F4FF"/><stop offset="100%" stop-color="#2874BA"/>
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#${idPrefix}-frame)"/>
+        <rect x="11" y="11" width="106" height="106" rx="24" fill="url(#${idPrefix}-bg)"/>
+        <circle cx="84" cy="44" r="30" fill="${glowColor}" opacity="0.24"/>
+        <path d="M12,38 C12,22 22,12 38,12 L94,12" fill="none" stroke="#FFF" stroke-width="1.2" stroke-opacity="0.32"/>
+        ${innerMarkup(idPrefix)}
+      </svg>`;
+    }
+
+    const SVG_ICONS = {
+      crest: `<svg viewBox="0 0 256 256" class="w-full h-full"><defs><radialGradient id="cb-v" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#582875"/><stop offset="55%" stop-color="#2A103E"/><stop offset="100%" stop-color="#12051C"/></radialGradient><linearGradient id="cb-g" x1="12%" y1="8%" x2="88%" y2="92%"><stop offset="0%" stop-color="#FFF8E6"/><stop offset="30%" stop-color="#EED09B"/><stop offset="60%" stop-color="#9E7134"/><stop offset="100%" stop-color="#6F4C1E"/></linearGradient><linearGradient id="cb-p" x1="20%" y1="10%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFF"/><stop offset="40%" stop-color="#FAD4E0"/><stop offset="100%" stop-color="#9E3A5E"/></linearGradient></defs><circle cx="128" cy="128" r="114" fill="url(#cb-g)"/><circle cx="128" cy="128" r="100" fill="url(#cb-v)"/><g transform="translate(128,128)">${[0,72,144,216,288].map(a=>`<path d="M0,-8 C-24,-24 -30,-60 -9,-78 C-3,-69 3,-69 9,-78 C30,-60 24,-24 0,-8 Z" fill="url(#cb-p)" stroke="url(#cb-g)" stroke-width="1.5" transform="rotate(${a})"/>`).join('')}<circle cx="0" cy="0" r="22" fill="url(#cb-g)"/><circle cx="0" cy="0" r="15" fill="#FFF7FB"/></g></svg>`,
+      trophy: `<svg viewBox="0 0 256 256" class="w-full h-full"><defs><linearGradient id="tr-g" x1="10%" y1="5%" x2="90%" y2="95%"><stop offset="0%" stop-color="#FFF9E8"/><stop offset="35%" stop-color="#F1D39D"/><stop offset="65%" stop-color="#A47638"/><stop offset="100%" stop-color="#6B471A"/></linearGradient><radialGradient id="tr-v" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#612B82"/><stop offset="100%" stop-color="#140620"/></radialGradient><linearGradient id="tr-r" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF"/><stop offset="45%" stop-color="#FCD6E3"/><stop offset="100%" stop-color="#C2517A"/></linearGradient></defs><path d="M84,174 L60,234 L86,222 L106,240 L118,184 Z" fill="#D4658A" stroke="#F6D8A4" stroke-width="2"/><path d="M172,174 L196,234 L170,222 L150,240 L138,184 Z" fill="#D4658A" stroke="#F6D8A4" stroke-width="2"/><path d="M98,58 L92,30 L112,44 L128,20 L144,44 L164,30 L158,58 Z" fill="url(#tr-g)"/><path d="M128,50 L188,74 L200,136 L168,192 L128,210 L88,192 L56,136 L68,74 Z" fill="url(#tr-g)"/><path d="M128,62 L177,82 L187,134 L160,182 L128,196 L96,182 L69,134 L79,82 Z" fill="url(#tr-v)"/><polygon points="104,98 152,98 168,120 128,176 88,120" fill="url(#tr-r)" stroke="#FFF" stroke-width="1.5"/></svg>`,
+      adminShield: `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none" stroke="#F3E5AB" stroke-width="2"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z" fill="rgba(212,175,55,0.22)"/><path d="M9.5 12l1.8 1.8 3.7-3.8" stroke="#FFF" stroke-linecap="round"/></svg>`,
+      gift: `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none" stroke="#FFF" stroke-width="2"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13"/></svg>`,
+      scroll: `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none" stroke="#FAD4E0" stroke-width="2"><rect x="5" y="4" width="14" height="16" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/></svg>`,
+      clock: `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none" stroke="#F3E5AB" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>`,
+      soundOn: `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none" stroke="#FFF" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="rgba(255,255,255,0.25)"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" stroke-linecap="round"/></svg>`,
+      soundOff: `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none" stroke="#F3B8C8" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>`,
+      easy: makeAppIconSVG('df-e', p => `<circle cx="64" cy="64" r="24" fill="url(#${p}-rose)"/><circle cx="64" cy="64" r="9" fill="#FFF"/>`, '#F4A7B9'),
+      medium: makeAppIconSVG('df-m', p => `<polygon points="64,26 75,52 102,64 75,76 64,102 53,76 26,64 53,52" fill="url(#${p}-gold)"/><circle cx="64" cy="64" r="10" fill="#FFF"/>`, '#F3E5AB'),
+      hard: makeAppIconSVG('df-h', p => `<path d="M32,84 L26,44 L48,58 L64,30 L80,58 L102,44 L96,84 Z" fill="url(#${p}-gold)"/><circle cx="64" cy="28" r="6" fill="#FFF"/>`, '#E5C97B'),
+
+      wheel: makeAppIconSVG('ic-wh', p => `<circle cx="64" cy="64" r="36" fill="url(#${p}-rose)" stroke="url(#${p}-gold)" stroke-width="6"/><line x1="64" y1="28" x2="64" y2="100" stroke="#FFF" stroke-width="2" opacity="0.6"/><line x1="28" y1="64" x2="100" y2="64" stroke="#FFF" stroke-width="2" opacity="0.6"/><circle cx="64" cy="64" r="11" fill="url(#${p}-gold)" stroke="#FFF" stroke-width="2"/><polygon points="64,18 57,34 71,34" fill="#FFF"/>`, '#F3E5AB'),
+      chest: makeAppIconSVG('ic-ch', p => `<rect x="26" y="54" width="76" height="44" rx="10" fill="#582875" stroke="url(#${p}-gold)" stroke-width="5"/><path d="M24,56 C24,34 104,34 104,56 Z" fill="url(#${p}-rose)" stroke="url(#${p}-gold)" stroke-width="4"/><rect x="56" y="50" width="16" height="20" rx="4" fill="url(#${p}-gold)"/>`, '#E5C97B'),
+      scratch: makeAppIconSVG('ic-sc', p => `<rect x="24" y="34" width="80" height="60" rx="12" fill="url(#${p}-gold)" stroke="#FFF" stroke-width="2"/><path d="M34,74 L58,48 L72,62 L94,42" fill="none" stroke="#582875" stroke-width="7" stroke-linecap="round"/><circle cx="90" cy="76" r="10" fill="url(#${p}-rose)"/>`, '#F3E5AB'),
+      memory: makeAppIconSVG('ic-mm', p => `<rect x="28" y="32" width="42" height="58" rx="8" fill="url(#${p}-rose)" stroke="url(#${p}-gold)" stroke-width="2.5" transform="rotate(-10 49 61)"/><rect x="56" y="36" width="42" height="58" rx="8" fill="#FFF9FA" stroke="url(#${p}-gold)" stroke-width="2.5" transform="rotate(8 77 65)"/><polygon points="77,52 87,65 77,78 67,65" fill="url(#${p}-ice)"/>`, '#E78DA5'),
+      reflex: makeAppIconSVG('ic-rf', p => `<circle cx="64" cy="64" r="34" fill="none" stroke="url(#${p}-ice)" stroke-width="4" stroke-dasharray="10 6"/><circle cx="64" cy="64" r="20" fill="url(#${p}-rose)" stroke="#FFF" stroke-width="2.5"/><polygon points="66,46 56,66 66,66 62,82 74,62 64,62" fill="#FFF"/>`, '#78D8FF'),
+      target: makeAppIconSVG('ic-tg', p => `<circle cx="64" cy="64" r="36" fill="none" stroke="url(#${p}-gold)" stroke-width="5"/><circle cx="64" cy="64" r="22" fill="none" stroke="url(#${p}-rose)" stroke-width="5"/><circle cx="64" cy="64" r="9" fill="#FFF"/><line x1="64" y1="20" x2="64" y2="108" stroke="#FFF" stroke-width="1.5" opacity="0.5"/><line x1="20" y1="64" x2="108" y2="64" stroke="#FFF" stroke-width="1.5" opacity="0.5"/>`, '#F4A7B9'),
+      slot: makeAppIconSVG('ic-sl', p => `<rect x="24" y="34" width="70" height="60" rx="10" fill="#2A123B" stroke="url(#${p}-gold)" stroke-width="4"/><rect x="32" y="44" width="16" height="40" rx="4" fill="#FFF"/><rect x="51" y="44" width="16" height="40" rx="4" fill="#FFF"/><rect x="70" y="44" width="16" height="40" rx="4" fill="#FFF"/><circle cx="104" cy="48" r="8" fill="url(#${p}-rose)" stroke="url(#${p}-gold)" stroke-width="2"/>`, '#E5C97B'),
+      crystal: makeAppIconSVG('ic-cr', p => `<polygon points="64,22 86,52 76,98 52,98 42,52" fill="url(#${p}-ice)" stroke="#FFF" stroke-width="2"/><polygon points="44,44 58,64 46,98 30,86" fill="url(#${p}-rose)" stroke="#FFF" stroke-width="1.5"/><polygon points="84,48 98,84 82,98 72,66" fill="url(#${p}-gold)" stroke="#FFF" stroke-width="1.5"/>`, '#78D8FF')
+    };
+
+    const GEM_SVGS = [
+      `<svg viewBox="0 0 64 64" class="w-10 h-10"><defs><linearGradient id="gm1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF"/><stop offset="50%" stop-color="#F8BBD0"/><stop offset="100%" stop-color="#C2185B"/></linearGradient></defs><polygon points="32,6 54,26 32,58 10,26" fill="url(#gm1)" stroke="#FFF" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-10 h-10"><defs><linearGradient id="gm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF"/><stop offset="50%" stop-color="#81D4FA"/><stop offset="100%" stop-color="#0277BD"/></linearGradient></defs><polygon points="32,6 52,22 46,56 18,56 12,22" fill="url(#gm2)" stroke="#FFF" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-10 h-10"><defs><linearGradient id="gm3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF9E6"/><stop offset="50%" stop-color="#F3E5AB"/><stop offset="100%" stop-color="#B08D22"/></linearGradient></defs><path d="M12,48 L8,20 L24,32 L32,12 L40,32 L56,20 L52,48 Z" fill="url(#gm3)" stroke="#FFF" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-10 h-10"><defs><linearGradient id="gm4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF"/><stop offset="50%" stop-color="#CE93D8"/><stop offset="100%" stop-color="#6A1B9A"/></linearGradient></defs><polygon points="32,8 40,24 58,26 44,38 48,56 32,46 16,56 20,38 6,26 24,24" fill="url(#gm4)" stroke="#FFF" stroke-width="1.5"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-10 h-10"><circle cx="32" cy="32" r="22" fill="#F3B8C8" stroke="#D4AF37" stroke-width="3"/><circle cx="32" cy="32" r="9" fill="#FFF"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-10 h-10"><rect x="14" y="14" width="36" height="36" rx="10" fill="#E5C97B" stroke="#FFF" stroke-width="2.5"/><circle cx="32" cy="32" r="8" fill="#582875"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-10 h-10"><path d="M32,54 C14,40 10,26 18,18 C24,12 32,18 32,22 C32,18 40,12 46,18 C54,26 50,40 32,54 Z" fill="#E78DA5" stroke="#FFF" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-10 h-10"><polygon points="32,8 56,50 8,50" fill="#38BDF8" stroke="#FFF" stroke-width="2"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-10 h-10"><circle cx="32" cy="32" r="20" fill="#FFF" stroke="#D4AF37" stroke-width="4"/><circle cx="26" cy="26" r="6" fill="#F3B8C8"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-10 h-10"><polygon points="32,6 54,32 32,58 10,32" fill="#D4AF37" stroke="#FFF" stroke-width="2"/></svg>`
+    ];
+
+    /* ==========================================================================
+       2. 8 款精品手遊目錄與難度差異設定
+       ========================================================================== */
+    const DIFF_NAMES = { easy: '溫柔入門', medium: '閃耀進階', hard: '女神挑戰' };
+    const DIFF_CAPS = { easy: 60, medium: 95, hard: 140 };
+
+    const GAMES_CATALOG = [
+      {
+        id: 'wheel', icon: 'wheel', title: '幸運大轉盤', tag: '物理慣性・聲光指針',
+        desc: '3D 香檳金立體輪盤與環繞燈珠，體驗真實加速與指針震動。',
+        rules: '點擊中央「啟動轉盤」讓輪盤高速旋轉並自然減速停止。經過每格金屬針將發出清脆撥片音效並帶動指針震動，停駐於高倍數鑽石區可獲巨額積分！',
+        diffDesc: { easy: '溫柔入門：享有 3 次轉動機會，保底積分區較多（上限 60 pt）', medium: '閃耀進階：享有 2 次轉動機會，高倍數鑽石扇區加倍（上限 95 pt）', hard: '女神挑戰：1 次決勝負，內含最高 140 pt 女神大獎扇區！' }
+      },
+      {
+        id: 'chest', icon: 'chest', title: '神秘禮物箱', tag: '3D開箱・光束爆發',
+        desc: '多座精雕深紫香檳金寶箱，點擊掀蓋射出金色聖光與寶石。',
+        rules: '從舞台上的 3D 雕刻寶箱中挑選開啟。點擊後寶箱將震動彈鎖並掀蓋射出金色光束，浮出隱藏寶石與積分獎勵！',
+        diffDesc: { easy: '溫柔入門：6 座寶箱任選 3 次開啟，高機率獲得寶石（上限 60 pt）', medium: '閃耀進階：8 座寶箱任選 3 次，含雙倍香檳鑽（上限 95 pt）', hard: '女神挑戰：9 座寶箱僅 2 次機會，尋獲皇家皇冠直衝 140 pt！' }
+      },
+      {
+        id: 'scratch', icon: 'scratch', title: '黃金刮刮樂', tag: '真實刮除・金箔火花',
+        desc: '真實手指／滑鼠刮除香檳金箔塗層，揭曉底層 3D 寶石大獎。',
+        rules: '使用手指或滑鼠在拉絲香檳金箔塗層上來回刮除，刮除時會伴隨金屬沙沙音效與火花粒子；刮除面積達 55% 以上即自動閃光揭曉最終獎勵！',
+        diffDesc: { easy: '溫柔入門：單張標準金箔卡，快速刮開領獎（上限 60 pt）', medium: '閃耀進階：雙重加倍金箔卡，刮出高階寶石（上限 95 pt）', hard: '女神挑戰：頂級尊榮大獎卡，刮出皇冠直領 140 pt！' }
+      },
+      {
+        id: 'memory', icon: 'memory', title: '記憶翻牌', tag: '3D翻轉・連擊光環',
+        desc: '深紫金邊 3D 翻轉美肌卡牌，連續配對觸發高倍數 Combo。',
+        rules: '點擊翻開兩張卡牌尋找相同美肌寶石。成功配對將觸發金色光環擴散，連續配對不失誤可累積 Combo 倍率加成！',
+        diffDesc: { easy: '溫柔入門：4×3（6 組配對），限時 65 秒（上限 60 pt）', medium: '閃耀進階：4×4（8 組配對），限時 75 秒（上限 95 pt）', hard: '女神挑戰：5×4（10 組配對），限時 85 秒，高連擊衝 140 pt！' }
+      },
+      {
+        id: 'reflex', icon: 'reflex', title: '極速反應王', tag: '3-2-1倒數・星雲衝擊',
+        desc: '3-2-1-GO 動態倒數後，點擊星雲中閃現的水晶櫻花目標。',
+        rules: '倒數結束後，快速點擊隨機出現的「水晶櫻花」並在外環縮完前命中，可觸發衝擊波與連擊加分；切勿誤點紫色 UV 陷阱！',
+        diffDesc: { easy: '溫柔入門：限時 30 秒，目標存活久、陷阱少（上限 60 pt）', medium: '閃耀進階：限時 35 秒，節奏加快、雙目標齊發（上限 95 pt）', hard: '女神挑戰：限時 40 秒，極速閃現與高密度陷阱（上限 140 pt）' }
+      },
+      {
+        id: 'target', icon: 'target', title: '精準射擊', tag: '奢華靶場・紅心暴擊',
+        desc: '日式奢華靶場即時準星瞄準，命中紅心十環觸發暴擊特效。',
+        rules: '移動準星瞄準場內移動縮放的立體標靶並點擊射擊！命中紅心十環可觸發暴擊金粉與高額加分，系統同步統計剩餘彈藥與命中率。',
+        diffDesc: { easy: '溫柔入門：12 發彈藥，大型緩速標靶（上限 60 pt）', medium: '閃耀進階：14 發彈藥，中速雙軌移動標靶（上限 95 pt）', hard: '女神挑戰：15 發彈藥，高速精準小標靶，紅心暴擊衝 140 pt！' }
+      },
+      {
+        id: 'slot', icon: 'slot', title: '幸運拉霸', tag: '三軸慣性・連線雷射',
+        desc: '精品珠寶拉霸機台，真實三軸逐一停止與發光雷射連線。',
+        rules: '點擊或拉動右側 3D 香檳金拉桿啟動三個獨立轉軸，左→中→右逐軸停止震動。出現 2 連或 3 連相同寶石即觸發雷射連線與金幣噴發！',
+        diffDesc: { easy: '溫柔入門：享有 4 次拉霸機會，穩定累積積分（上限 60 pt）', medium: '閃耀進階：享有 3 次拉霸機會，三連倍率大幅提升（上限 95 pt）', hard: '女神挑戰：2 次皇冠高倍輪次，三連皇冠直衝 140 pt！' }
+      },
+      {
+        id: 'crystal', icon: 'crystal', title: '水晶尋寶', tag: '礦洞光影・碎裂粒子',
+        desc: '深入深紫水晶礦洞敲擊多色原石，碎裂瞬間揭曉稀有寶藏。',
+        rules: '點擊礦洞中發光的各色 3D 水晶原石進行開採。每次敲擊皆會產生裂紋與碎裂粒子，擊碎後揭曉隱藏在礦脈中的稀有寶石與大獎！',
+        diffDesc: { easy: '溫柔入門：9 處礦脈、8 點體力，輕鬆尋獲寶藏（上限 60 pt）', medium: '閃耀進階：12 處礦脈、9 點體力，深層高價藍寶石（上限 95 pt）', hard: '女神挑戰：12 處深層礦脈、8 點體力，尋獲香檳鑽直衝 140 pt！' }
+      }
+    ];
+
+    const DEFAULT_PRIZES = [
+      { id: 'p1', level: 1, amount: 100, cost: 2500, badge: 'Lv.1 絲滑初體驗', title: '儲值金贈送 $100', desc: '限會員本人於本店除毛療程折抵使用' },
+      { id: 'p2', level: 2, amount: 200, cost: 5800, badge: 'Lv.2 櫻花光采賞', title: '儲值金贈送 $200', desc: '限會員本人於本店除毛療程折抵使用' },
+      { id: 'p3', level: 3, amount: 300, cost: 9500, badge: 'Lv.3 15日勤勉達標', title: '儲值金贈送 $300', desc: '持續挑戰累積之專屬禮遇' },
+      { id: 'p4', level: 4, amount: 400, cost: 13500, badge: 'Lv.4 冰肌閃耀賞', title: '儲值金贈送 $400', desc: '限會員本人於本店除毛療程折抵使用' },
+      { id: 'p5', level: 5, amount: 500, cost: 17500, badge: 'Lv.5 珍珠美肌賞', title: '儲值金贈送 $500', desc: '限會員本人於本店除毛療程折抵使用' },
+      { id: 'p6', level: 6, amount: 600, cost: 21500, badge: 'Lv.6 極光尊榮賞', title: '儲值金贈送 $600', desc: '限會員本人於本店除毛療程折抵使用' },
+      { id: 'p7', level: 7, amount: 700, cost: 25500, badge: 'Lv.7 藍寶石皇冠賞', title: '儲值金贈送 $700', desc: '限會員本人於本店除毛療程折抵使用' },
+      { id: 'p8', level: 8, amount: 800, cost: 29800, badge: 'Lv.8 皇家美肌賞', title: '儲值金贈送 $800', desc: '限會員本人於本店除毛療程折抵使用' },
+      { id: 'p9', level: 9, amount: 900, cost: 34000, badge: 'Lv.9 頂級女神賞', title: '儲值金贈送 $900', desc: '限會員本人於本店除毛療程折抵使用' },
+      { id: 'p10', level: 10, amount: 1000, cost: 38500, badge: 'Lv.10 滿月殿堂賞', title: '儲值金贈送 $1,000', desc: '最高榮耀殿堂・次月 10 日前預約核銷' }
+    ];
+
+    /* ==========================================================================
+       3. 日期與純單機 localStorage 資料庫
+       ========================================================================== */
+    const DateUtil = {
+      getTodayKey(offset = 0) { const d = new Date(); d.setDate(d.getDate() + offset); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; },
+      getMonthKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; },
+      getPrevMonthKey(mk) { const [y,m] = mk.split('-').map(Number); const d = new Date(y, m-2, 1); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; },
+      formatMonthCN(mk) { if (!mk) return '本月'; const [y,m] = mk.split('-'); return `${y}年${Number(m)}月`; },
+      getDaysUntilNextMonth() { const now = new Date(); return Math.max(1, Math.ceil((new Date(now.getFullYear(), now.getMonth()+1, 1) - now) / 86400000)); },
+      isWithinTenthWindow() { return new Date().getDate() <= 10; },
+      getNextMonthTenthDeadline(mk) { const [y,m] = mk.split('-').map(Number); const d = new Date(y, m, 10); return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/10 23:59`; },
+      daysBetween(a, b) { if (!a || !b) return 999; return Math.round((new Date(b+'T00:00:00') - new Date(a+'T00:00:00')) / 86400000); }
+    };
+
+    const LocalDB = {
+      KEYS: { SETTINGS: 'corin_s2_settings', MEMBERS: 'corin_s2_members', REDEMPTIONS: 'corin_s2_redemptions', LAST: 'corin_s2_last', TERMS: 'corin_s2_terms' },
+      hasAcceptedTerms() { try { return !!localStorage.getItem(this.KEYS.TERMS); } catch { return false; } },
+      setTermsAccepted(ts) { try { localStorage.setItem(this.KEYS.TERMS, ts || new Date().toISOString()); } catch {} },
+      clearTermsAccepted() { try { localStorage.removeItem(this.KEYS.TERMS); } catch {} },
+      init() {
+        try {
+          const s = JSON.parse(localStorage.getItem(this.KEYS.SETTINGS) || 'null');
+          if (s && Array.isArray(s.prizes)) App.prizes = s.prizes;
+          const ms = JSON.parse(localStorage.getItem(this.KEYS.MEMBERS) || '[]');
+          if (Array.isArray(ms)) MemberSystem.allMembers = ms;
+          const rs = JSON.parse(localStorage.getItem(this.KEYS.REDEMPTIONS) || '[]');
+          if (Array.isArray(rs)) App.redemptions = rs;
+          const last = localStorage.getItem(this.KEYS.LAST);
+          if (last) { const f = MemberSystem.allMembers.find(m => m.id === last); if (f) MemberSystem.currentMember = MemberSystem.ensureMonthlyRollover(f); }
+        } catch {}
+      },
+      saveStoreSettings() { try { localStorage.setItem(this.KEYS.SETTINGS, JSON.stringify({ prizes: App.prizes })); } catch {} },
+      saveMember(m) {
+        try {
+          const i = MemberSystem.allMembers.findIndex(x => x.id === m.id);
+          if (i >= 0) MemberSystem.allMembers[i] = { ...m }; else MemberSystem.allMembers.push({ ...m });
+          localStorage.setItem(this.KEYS.MEMBERS, JSON.stringify(MemberSystem.allMembers));
+          localStorage.setItem(this.KEYS.LAST, m.id);
+        } catch {}
+      },
+      saveRedemption(v) {
+        try { App.redemptions.unshift({ ...v }); localStorage.setItem(this.KEYS.REDEMPTIONS, JSON.stringify(App.redemptions)); } catch {}
+      },
+      markVoucherRedeemed(id) {
+        try { const v = App.redemptions.find(x => x.id === id); if (v) v.status = '已核銷'; localStorage.setItem(this.KEYS.REDEMPTIONS, JSON.stringify(App.redemptions)); } catch {}
+      },
+      clearAll() { try { Object.values(this.KEYS).forEach(k => localStorage.removeItem(k)); } catch {} }
+    };
+
+    /* ==========================================================================
+       4. 升級版 Web Audio API 音效與音量控制引擎（BGM / SFX 分離）
+       ========================================================================== */
+    const SoundEngine = {
+      ctx: null, initialized: false, bgmOn: true, sfxOn: true, bgmVol: 0.65, sfxVol: 0.8, mode: 'lobby', bgmTimer: null, step: 0,
+      lobbySeq: [523.25, 0, 659.25, 783.99, 0, 880, 783.99, 659.25, 587.33, 0, 659.25, 523.25, 0, 392, 523.25, 0],
+      gameSeq: [523.25, 659.25, 783.99, 1046.5, 880, 783.99, 659.25, 587.33],
+      init() {
+        if (!this.initialized) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          this.ctx = new AC(); this.initialized = true;
+          if (this.bgmOn) this.startBGM();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      setMode(m) { if (this.mode === m) return; this.mode = m; if (this.bgmOn && this.initialized) { this.stopBGM(); this.startBGM(); } },
+      openSettingsModal() { this.init(); this.playClick(); this.syncModalUI(); document.getElementById('audioSettingsModal').classList.remove('hidden'); },
+      closeSettingsModal() { this.playClick(); document.getElementById('audioSettingsModal').classList.add('hidden'); },
+      toggleBGM() { this.init(); this.bgmOn = !this.bgmOn; if (this.bgmOn) this.startBGM(); else this.stopBGM(); this.syncModalUI(); this.updateIcon(); },
+      toggleSFX() { this.init(); this.sfxOn = !this.sfxOn; if (this.sfxOn) this.playClick(); this.syncModalUI(); this.updateIcon(); },
+      setBGMVolume(v) { this.bgmVol = v / 100; },
+      setSFXVolume(v) { this.sfxVol = v / 100; },
+      syncModalUI() {
+        const b = document.getElementById('bgmToggleBtn'), s = document.getElementById('sfxToggleBtn');
+        if (b) { b.textContent = this.bgmOn ? '開啟中' : '已關閉'; b.className = this.bgmOn ? 'px-3 py-1 rounded-full text-xs font-bold btn-gold' : 'px-3 py-1 rounded-full text-xs font-bold bg-sakura-200 text-plum'; }
+        if (s) { s.textContent = this.sfxOn ? '開啟中' : '已關閉'; s.className = this.sfxOn ? 'px-3 py-1 rounded-full text-xs font-bold btn-gold' : 'px-3 py-1 rounded-full text-xs font-bold bg-sakura-200 text-plum'; }
+      },
+      updateIcon() { const sl = document.getElementById('audioIconSlot'); if (sl) sl.innerHTML = (this.bgmOn || this.sfxOn) ? SVG_ICONS.soundOn : SVG_ICONS.soundOff; },
+      startBGM() {
+        if (this.bgmTimer || !this.bgmOn || !this.ctx) return;
+        this.bgmTimer = setInterval(() => {
+          if (!this.bgmOn || !this.ctx || this.ctx.state !== 'running') return;
+          const seq = this.mode === 'game' ? this.gameSeq : this.lobbySeq;
+          const f = seq[this.step++ % seq.length];
+          if (f > 0) this._tone(f, 0.045 * this.bgmVol, this.mode === 'game' ? 0.55 : 1.1, 'sine');
+        }, this.mode === 'game' ? 320 : 520);
+      },
+      stopBGM() { if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; } },
+      _tone(freq, vol, dur, type = 'sine') {
+        if (!this.ctx || vol <= 0.0005) return;
+        const now = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(vol, now + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        o.connect(g); g.connect(this.ctx.destination); o.start(now); o.stop(now + dur + 0.04);
+      },
+      playClick() { if (!this.sfxOn) return; this.init(); this._tone(960, 0.07 * this.sfxVol, 0.08, 'triangle'); },
+      playTick() { if (!this.sfxOn) return; this.init(); this._tone(1350, 0.06 * this.sfxVol, 0.045, 'triangle'); },
+      playScratch() {
+        if (!this.sfxOn || !this.ctx) return;
+        const len = Math.floor(this.ctx.sampleRate * 0.045), buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * 0.14 * this.sfxVol;
+        const src = this.ctx.createBufferSource(); src.buffer = buf; src.connect(this.ctx.destination); src.start();
+      },
+      playSparkle(boost = 0) { if (!this.sfxOn) return; this.init(); [1046.5, 1318.5].forEach((f, i) => setTimeout(() => this._tone(f + boost * 35, 0.065 * this.sfxVol, 0.16), i * 35)); },
+      playMatch() { if (!this.sfxOn) return; this.init(); [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => this._tone(f, 0.08 * this.sfxVol, 0.42), i * 45)); },
+      playError() { if (!this.sfxOn) return; this.init(); this._tone(180, 0.08 * this.sfxVol, 0.18, 'sawtooth'); },
+      playStamp() { if (!this.sfxOn) return; this.init(); this._tone(130, 0.18 * this.sfxVol, 0.18, 'triangle'); },
+      playVictoryFanfare() {
+        if (!this.sfxOn) return; this.init();
+        const notes = [523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5, 1318.5, 1568.0];
+        notes.forEach((f, i) => setTimeout(() => this._tone(f, 0.1 * this.sfxVol, i === notes.length - 1 ? 1.3 : 0.45, 'triangle'), i * 80));
+      }
+    };
+    window.addEventListener('pointerdown', () => SoundEngine.init(), { once: true });
+
+    /* ==========================================================================
+       5. 背景櫻花與手機效能優化慶祝粒子系統
+       ========================================================================== */
+    const BgSakura = {
+      canvas: null, ctx: null, petals: [],
+      init() {
+        this.canvas = document.getElementById('bgCanvas'); this.ctx = this.canvas.getContext('2d');
+        this.resize(); window.addEventListener('resize', () => this.resize());
+        for (let i = 0; i < 16; i++) this.petals.push(this.mk(true));
+        this.loop();
+      },
+      resize() { this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight; },
+      mk(randY) { return { x: Math.random() * this.canvas.width, y: randY ? Math.random() * this.canvas.height : -20, s: Math.random() * 6 + 6, vy: Math.random() * 0.6 + 0.3, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.02, c: Math.random() > 0.35 ? 'rgba(248,215,224,0.7)' : 'rgba(212,175,55,0.25)' }; },
+      loop() {
+        const ctx = this.ctx; ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.petals.forEach(p => {
+          p.y += p.vy; p.rot += p.vr;
+          if (p.y > this.canvas.height + 20) Object.assign(p, this.mk(false));
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c;
+          ctx.beginPath(); ctx.ellipse(0, 0, p.s * 0.55, p.s * 0.3, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        });
+        requestAnimationFrame(() => this.loop());
+      }
+    };
+
+    const CelebrationFX = {
+      canvas: null, ctx: null, particles: [], running: false, rafId: null,
+      start(burstCenter = true) {
+        this.canvas = document.getElementById('celebrationCanvas'); this.ctx = this.canvas.getContext('2d');
+        this.canvas.classList.remove('hidden'); this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight;
+        this.particles = []; this.running = true;
+        const cols = ['#D4AF37', '#F3E5AB', '#F8D7E0', '#E78DA5', '#FFFFFF', '#78D8FF'];
+        const count = window.innerWidth < 640 ? 65 : 95;
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2, spd = Math.random() * 9 + 3;
+          this.particles.push({
+            x: burstCenter ? this.canvas.width / 2 : this.canvas.width * Math.random(),
+            y: burstCenter ? this.canvas.height * 0.45 : this.canvas.height + 10,
+            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - (burstCenter ? 2 : 10),
+            s: Math.random() * 7 + 4, c: cols[i % cols.length], rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.2, life: 1
+          });
+        }
+        this.loop();
+      },
+      loop() {
+        if (!this.running) return;
+        const ctx = this.ctx; ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        let alive = 0;
+        this.particles.forEach(p => {
+          p.vy += 0.16; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.009;
+          if (p.life > 0 && p.y < this.canvas.height + 40) {
+            alive++; ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+            ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore();
+          }
+        });
+        if (alive > 0) this.rafId = requestAnimationFrame(() => this.loop()); else this.stop();
+      },
+      stop() { this.running = false; if (this.rafId) cancelAnimationFrame(this.rafId); if (this.canvas) this.canvas.classList.add('hidden'); }
+    };
+
+    /* ==========================================================================
+       6. 頂級中獎慶祝儀式控制器（VictoryCeremony）
+       ========================================================================== */
+    const VictoryCeremony = {
+      show(gameId, gameTitle, earnedPts, statsText = '') {
+        App.cleanupActiveGame();
+        SoundEngine.setMode('lobby');
+        SoundEngine.playVictoryFanfare();
+        CelebrationFX.start(true);
+
+        const fullBonus = MemberSystem.recordGameResult(gameId, earnedPts);
+        const totalPts = MemberSystem.currentMember.currentMonthPoints || 0;
+
+        document.getElementById('victoryTrophySlot').innerHTML = SVG_ICONS.trophy;
+        document.getElementById('victoryHeadline').textContent = earnedPts >= 80 ? '華麗大獎榮耀達成！' : '挑戰成功・獎勵入袋！';
+        document.getElementById('victoryGameSub').textContent = `${gameTitle}・${DIFF_NAMES[App.difficulty]}`;
+        document.getElementById('victoryStatsLine').textContent = statsText;
+        document.getElementById('victoryFullBonus').classList.toggle('hidden', !fullBonus);
+        document.getElementById('victoryTotalPts').textContent = `${totalPts.toLocaleString()} pt`;
+        document.getElementById('victoryModal').classList.remove('hidden');
+
+        // 數字滾動累加動畫
+        const rollEl = document.getElementById('victoryEarnedRoll');
+        let cur = 0, step = 0;
+        const timer = setInterval(() => {
+          step++; cur = Math.round((earnedPts * step) / 24);
+          rollEl.textContent = `+${cur} pt`;
+          if (step >= 24) { rollEl.textContent = `+${earnedPts} pt`; clearInterval(timer); }
+        }, 28);
+      },
+      claimAndHome() {
+        SoundEngine.playClick(); CelebrationFX.stop();
+        document.getElementById('victoryModal').classList.add('hidden');
+        App.goHome();
+      },
+      claimAndRedeem() {
+        SoundEngine.playClick(); CelebrationFX.stop();
+        document.getElementById('victoryModal').classList.add('hidden');
+        App.goHome(); App.openRedeemCenter();
+      }
+    };
+
+    /* ==========================================================================
+       7. 活動條款、連續簽到、會員與店家後台
+       ========================================================================== */
+    const TermsModal = {
+      requireLoginAfter: false,
+      open(req = true) {
+        SoundEngine.playClick(); this.requireLoginAfter = req;
+        const sorted = [...App.prizes].sort((a, b) => a.cost - b.cost);
+        document.getElementById('termsTierPreviewGrid').innerHTML = sorted.map(p => `<div class="rounded-xl p-1.5 bg-sakura-50 border border-champagne-200"><div class="text-[10px] font-bold text-champagne-500">Lv.${p.level} $${p.amount}</div><div class="text-[11px] font-mono font-bold text-plum">${p.cost.toLocaleString()} pt</div></div>`).join('');
+        document.getElementById('termsConsentBox').classList.toggle('hidden', !req);
+        document.getElementById('termsCloseOnlyBtn').classList.toggle('hidden', req);
+        if (req) { document.getElementById('termsCheckbox').checked = false; this.onCheckChange(); }
+        document.getElementById('termsModal').classList.remove('hidden');
+      },
+      onCheckChange() {
+        const c = document.getElementById('termsCheckbox').checked, b = document.getElementById('termsConfirmBtn');
+        b.disabled = !c; b.classList.toggle('opacity-45', !c); b.classList.toggle('cursor-not-allowed', !c);
+      },
+      confirmAndProceed() {
+        if (!document.getElementById('termsCheckbox').checked) return;
+        SoundEngine.playMatch(); LocalDB.setTermsAccepted();
+        document.getElementById('termsModal').classList.add('hidden');
+        if (this.requireLoginAfter) MemberSystem.showLoginFormDirectly();
+      },
+      close() { SoundEngine.playClick(); document.getElementById('termsModal').classList.add('hidden'); }
+    };
+
+    const CheckInSystem = {
+      processDailyCheckIn(sim = false) {
+        const m = MemberSystem.ensureMonthlyRollover(MemberSystem.currentMember), today = DateUtil.getTodayKey();
+        if (!sim && m.lastCheckInDate === today) return false;
+        let st = 1;
+        if (sim) st = Math.min(30, (m.loginStreak || 0) + 1);
+        else if (m.lastCheckInDate && DateUtil.daysBetween(m.lastCheckInDate, today) === 1) st = Math.min(30, (m.loginStreak || 0) + 1);
+        const isMs = st === 10 || st === 20 || st === 30, gain = 3 + (isMs ? 20 : 0), prev = m.currentMonthPoints || 0;
+        m.loginStreak = st; m.lastCheckInDate = today; m.currentMonthPoints = prev + gain;
+        MemberSystem.currentMember = m; LocalDB.saveMember(m); App.refreshAllUI();
+        this.openModal(true, { gain, isMs, prev, total: m.currentMonthPoints, st });
+        return true;
+      },
+      openModal(cel = false, d = null) {
+        const m = MemberSystem.currentMember, st = d ? d.st : (m.loginStreak || 0);
+        document.getElementById('checkinTitle').textContent = cel ? `連續登入第 ${st} 日簽到成功！` : '連續登入 30 日簽到進度';
+        document.getElementById('checkinDeltaPts').textContent = cel ? `+${d.gain} pt` : `已累積 ${st} 日`;
+        document.getElementById('checkinMilestoneTag').classList.toggle('hidden', !(d && d.isMs));
+        document.getElementById('checkinDayCounter').textContent = `第 ${st} / 30 日`;
+        document.getElementById('checkinProgressBar').style.width = `${Math.max(3, Math.round((st / 30) * 100))}%`;
+        document.getElementById('checkinTotalRoll').textContent = (d ? d.total : m.currentMonthPoints || 0).toLocaleString();
+        [10, 20, 30].forEach(day => {
+          document.getElementById(`msNode${day}`).className = st >= day ? 'rounded-xl p-1.5 border-2 border-champagne-400 bg-champagne-100 font-bold text-plum' : 'rounded-xl p-1.5 border border-sakura-200 opacity-60';
+        });
+        document.getElementById('checkinModal').classList.remove('hidden');
+        if (cel) { SoundEngine.playVictoryFanfare(); CelebrationFX.start(true); }
+      },
+      closeModal() { SoundEngine.playClick(); CelebrationFX.stop(); document.getElementById('checkinModal').classList.add('hidden'); }
+    };
+
+    const MemberSystem = {
+      currentMember: { id: 'guest_demo', phone: '訪客測試', name: '櫻花貴賓(訪客)', currentMonthKey: DateUtil.getMonthKey(), currentMonthPoints: 0, prevMonthKey: DateUtil.getPrevMonthKey(DateUtil.getMonthKey()), prevMonthPoints: 0, loginStreak: 0, lastCheckInDate: null, dailyRecords: {} },
+      allMembers: [],
+      ensureMonthlyRollover(m) {
+        const nm = DateUtil.getMonthKey(), c = { ...m };
+        if (c.currentMonthKey && c.currentMonthKey !== nm) { c.prevMonthKey = DateUtil.getPrevMonthKey(nm); c.prevMonthPoints = c.currentMonthPoints || 0; c.currentMonthKey = nm; c.currentMonthPoints = 0; }
+        return c;
+      },
+      getTodayRecords() { return (this.currentMember.dailyRecords && this.currentMember.dailyRecords[DateUtil.getTodayKey()]) || {}; },
+      hasPlayedToday(id) { return this.getTodayRecords()[id] !== undefined; },
+      getTodayScore(id) { return this.getTodayRecords()[id] || 0; },
+      openLoginModal() { SoundEngine.playClick(); if (!LocalDB.hasAcceptedTerms()) TermsModal.open(true); else this.showLoginFormDirectly(); },
+      showLoginFormDirectly() { document.getElementById('memberLoginModal').classList.remove('hidden'); },
+      closeLoginModal() { SoundEngine.playClick(); document.getElementById('memberLoginModal').classList.add('hidden'); },
+      submitLogin() {
+        const phone = document.getElementById('loginPhoneInput').value.replace(/\D/g, ''), name = document.getElementById('loginNameInput').value.trim();
+        if (phone.length < 8) { document.getElementById('loginErrorMsg').textContent = '請輸入正確手機號碼（至少 8 碼）'; return; }
+        const id = `m_${phone}`, ex = this.allMembers.find(x => x.id === id), nm = DateUtil.getMonthKey();
+        this.currentMember = this.ensureMonthlyRollover(ex ? { ...ex, name: name || ex.name } : { id, phone, name: name || `美肌會員 ${phone.slice(-4)}`, currentMonthKey: nm, currentMonthPoints: 0, prevMonthKey: DateUtil.getPrevMonthKey(nm), prevMonthPoints: 0, loginStreak: 0, lastCheckInDate: null, dailyRecords: {} });
+        LocalDB.saveMember(this.currentMember); this.closeLoginModal(); App.refreshAllUI();
+        if (!CheckInSystem.processDailyCheckIn(false)) App.showToast(`歡迎回來，${this.currentMember.name}！`);
+      },
+      useGuestAccount() {
+        this.closeLoginModal(); LocalDB.saveMember(this.currentMember); App.refreshAllUI();
+        if (!CheckInSystem.processDailyCheckIn(false)) App.showToast('已啟用訪客測試模式');
+      },
+      recordGameResult(gameId, pts) {
+        const key = DateUtil.getTodayKey();
+        if (!this.currentMember.dailyRecords) this.currentMember.dailyRecords = {};
+        if (!this.currentMember.dailyRecords[key]) this.currentMember.dailyRecords[key] = {};
+        this.currentMember.dailyRecords[key][gameId] = pts;
+        this.currentMember.currentMonthPoints = (this.currentMember.currentMonthPoints || 0) + pts;
+        const rec = this.currentMember.dailyRecords[key];
+        let bonus = false;
+        if (GAMES_CATALOG.every(g => rec[g.id] !== undefined) && !rec._bonus) { rec._bonus = true; this.currentMember.currentMonthPoints += 100; bonus = true; }
+        LocalDB.saveMember(this.currentMember); App.refreshAllUI();
+        return bonus;
+      }
+    };
+
+    const AdminPortal = {
+      pin: '8888',
+      openAuth() { SoundEngine.playClick(); document.getElementById('adminPinInput').value = ''; document.getElementById('adminPinError').textContent = ''; document.getElementById('adminAuthView').classList.remove('hidden'); },
+      closeAuth() { SoundEngine.playClick(); document.getElementById('adminAuthView').classList.add('hidden'); },
+      verifyPin() {
+        if (document.getElementById('adminPinInput').value.trim() === this.pin) {
+          SoundEngine.playMatch(); document.getElementById('adminAuthView').classList.add('hidden');
+          App.cleanupActiveGame();
+          ['pointsDashboardBar', 'lobbyView', 'introView', 'gameStageView'].forEach(id => document.getElementById(id).classList.add('hidden'));
+          document.getElementById('adminPortalView').classList.remove('hidden');
+          this.switchTab('members');
+        } else { SoundEngine.playError(); document.getElementById('adminPinError').textContent = 'PIN 碼錯誤'; }
+      },
+      exitPortal() { SoundEngine.playClick(); document.getElementById('adminPortalView').classList.add('hidden'); document.getElementById('pointsDashboardBar').classList.remove('hidden'); App.goHome(); },
+      switchTab(t) {
+        ['prizes', 'members'].forEach(x => {
+          document.getElementById(`adminTab-${x}`).classList.toggle('hidden', x !== t);
+          document.getElementById(`tabBtn-${x}`).className = x === t ? 'admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold btn-gold' : 'admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white border border-sakura-200 text-plum';
+        });
+        if (t === 'prizes') this.renderPrizes(); else { this.renderMembers(); this.renderLogs(); }
+      },
+      renderPrizes() {
+        document.getElementById('adminPrizeList').innerHTML = App.prizes.map((p, i) => `
+          <div class="glass-panel rounded-2xl p-3.5 grid grid-cols-2 gap-2">
+            <div class="col-span-2 text-xs font-bold text-champagne-500">Lv.${p.level}・${p.title}</div>
+            <input id="ap-a-${i}" type="number" value="${p.amount}" class="px-2.5 py-1.5 rounded-xl bg-white border border-sakura-200 text-xs font-mono"/>
+            <input id="ap-c-${i}" type="number" value="${p.cost}" class="px-2.5 py-1.5 rounded-xl bg-white border border-sakura-200 text-xs font-mono"/>
+          </div>`).join('');
+      },
+      savePrizes() {
+        App.prizes.forEach((p, i) => { p.amount = parseInt(document.getElementById(`ap-a-${i}`).value, 10) || p.amount; p.cost = parseInt(document.getElementById(`ap-c-${i}`).value, 10) || p.cost; p.title = `儲值金贈送 $${p.amount}`; });
+        LocalDB.saveStoreSettings(); App.refreshAllUI(); App.showToast('已儲存儲值金設定');
+      },
+      resetPrizes() { App.prizes = JSON.parse(JSON.stringify(DEFAULT_PRIZES)); LocalDB.saveStoreSettings(); this.renderPrizes(); App.refreshAllUI(); },
+      renderMembers() {
+        const list = MemberSystem.allMembers.length ? MemberSystem.allMembers : [MemberSystem.currentMember], tk = DateUtil.getTodayKey();
+        document.getElementById('adminMembersBody').innerHTML = list.map(m => {
+          const played = GAMES_CATALOG.filter(g => m.dailyRecords && m.dailyRecords[tk] && m.dailyRecords[tk][g.id] !== undefined).length;
+          return `<tr>
+            <td class="py-2 font-bold">${m.name}<div class="text-[10px] font-mono text-plum/60">${m.phone}</div></td>
+            <td class="py-2 font-mono font-bold text-champagne-500">${(m.currentMonthPoints||0).toLocaleString()}</td>
+            <td class="py-2 font-mono text-sakura-500">${(m.prevMonthPoints||0).toLocaleString()}</td>
+            <td class="py-2 font-mono">${m.loginStreak||0}/30</td>
+            <td class="py-2 font-mono">${played}/8</td>
+            <td class="py-2 space-x-1">
+              <button onclick="AdminPortal.resetToday('${m.id}')" class="px-2 py-1 rounded-lg bg-sakura-100 text-xs font-bold">重置今日</button>
+              <button onclick="AdminPortal.simMonth('${m.id}')" class="px-2 py-1 rounded-lg bg-champagne-100 text-xs font-bold">模擬跨月</button>
+            </td></tr>`;
+        }).join('');
+      },
+      resetToday(id) {
+        const t = MemberSystem.allMembers.find(m => m.id === id) || MemberSystem.currentMember;
+        if (!t.dailyRecords) t.dailyRecords = {}; t.dailyRecords[DateUtil.getTodayKey()] = {};
+        if (MemberSystem.currentMember.id === id) MemberSystem.currentMember.dailyRecords[DateUtil.getTodayKey()] = {};
+        LocalDB.saveMember(t); this.renderMembers(); App.refreshAllUI(); App.showToast('已重置今日遊玩鎖定！');
+      },
+      simMonth(id) {
+        const t = MemberSystem.allMembers.find(m => m.id === id) || MemberSystem.currentMember;
+        t.prevMonthPoints = t.currentMonthPoints || 9800; t.currentMonthPoints = 0;
+        if (MemberSystem.currentMember.id === id) MemberSystem.currentMember = { ...t };
+        LocalDB.saveMember(t); this.renderMembers(); App.refreshAllUI(); App.showToast('已模擬跨月結算！');
+      },
+      simulateNextDayLogin() { this.exitPortal(); setTimeout(() => CheckInSystem.processDailyCheckIn(true), 120); },
+      resetFirstTimeTerms() { LocalDB.clearTermsAccepted(); App.showToast('已重置首次條款！'); },
+      clearAllLocalData() { LocalDB.clearAll(); location.reload(); },
+      renderLogs() {
+        const tb = document.getElementById('redemptionLogBody');
+        if (!App.redemptions.length) { tb.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-plum/50">尚無紀錄</td></tr>`; return; }
+        tb.innerHTML = App.redemptions.map(v => `<tr><td class="py-2 font-mono text-xs">${v.timestamp}</td><td class="py-2 font-mono font-bold text-xs">${v.serial}</td><td class="py-2">${v.memberName}</td><td class="py-2 font-bold">${v.prizeTitle}</td><td class="py-2 font-mono text-xs text-rose-600">${v.deadline}</td><td class="py-2">${v.status === '已核銷' ? '已核銷' : `<button onclick="AdminPortal.stamp('${v.id}')" class="px-2 py-1 rounded-lg btn-gold text-xs">核銷</button>`}</td></tr>`).join('');
+      },
+      stamp(id) { LocalDB.markVoucherRedeemed(id); this.renderLogs(); SoundEngine.playStamp(); },
+      exportCSV() {
+        const csv = '\uFEFF時間,序號,會員,獎項,期限,狀態\n' + App.redemptions.map(v => `${v.timestamp},${v.serial},${v.memberName},${v.prizeTitle},${v.deadline},${v.status}`).join('\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `CORIN_核銷報表.csv`; a.click();
+      }
+    };
+
+    /* ==========================================================================
+       8. 主應用程式控制器
+       ========================================================================== */
+    const App = {
+      difficulty: 'easy', prizes: JSON.parse(JSON.stringify(DEFAULT_PRIZES)), redemptions: [],
+      currentGameId: null, activeCleanup: null, activeVoucher: null, redeemTab: 'catalog',
+
+      init() {
+        ['brandCrestSlot', 'loginCrestSlot', 'termsCrestSlot', 'adminCrestSlot'].forEach(id => document.getElementById(id).innerHTML = SVG_ICONS.crest);
+        ['adminShieldSlot', 'authShieldSlot'].forEach(id => document.getElementById(id).innerHTML = SVG_ICONS.adminShield);
+        ['prevMedalSlot', 'rcMedalSlot', 'voucherTrophySlot', 'checkinMedalSlot'].forEach(id => document.getElementById(id).innerHTML = SVG_ICONS.trophy);
+        document.getElementById('navGiftSlot').innerHTML = SVG_ICONS.gift;
+        document.getElementById('navScrollSlot').innerHTML = SVG_ICONS.scroll;
+        document.getElementById('navClockSlot').innerHTML = SVG_ICONS.clock;
+        document.getElementById('diffIconEasy').innerHTML = SVG_ICONS.easy;
+        document.getElementById('diffIconMedium').innerHTML = SVG_ICONS.medium;
+        document.getElementById('diffIconHard').innerHTML = SVG_ICONS.hard;
+        SoundEngine.updateIcon();
+
+        this.setDifficulty('easy', false);
+        BgSakura.init(); LocalDB.init(); this.refreshAllUI();
+
+        if (!LocalDB.hasAcceptedTerms()) setTimeout(() => TermsModal.open(true), 250);
+        else setTimeout(() => CheckInSystem.processDailyCheckIn(false), 350);
+      },
+
+      refreshAllUI() { this.updateDashboard(); this.renderGameGrid(); },
+
+      updateDashboard() {
+        const m = MemberSystem.currentMember, pts = m.currentMonthPoints || 0;
+        document.getElementById('dashMemberName').textContent = m.name;
+        document.getElementById('dashMonthLabelDesktop').textContent = DateUtil.formatMonthCN(m.currentMonthKey);
+        document.getElementById('dashMonthLabelMobile').textContent = DateUtil.formatMonthCN(m.currentMonthKey);
+        document.getElementById('dashPointsDesktop').textContent = pts.toLocaleString();
+        document.getElementById('dashPointsMobile').textContent = pts.toLocaleString();
+        document.getElementById('dashCountdownText').textContent = `距下月 1 號歸零剩 ${DateUtil.getDaysUntilNextMonth()} 天`;
+        document.getElementById('dashStreakText').textContent = `連續登入 ${m.loginStreak || 0} / 30 日`;
+
+        const sorted = [...this.prizes].sort((a, b) => a.cost - b.cost);
+        const next = sorted.find(p => p.cost > pts) || sorted[sorted.length - 1];
+        const pct = Math.min(100, Math.round((pts / next.cost) * 100));
+        const rem = Math.max(0, next.cost - pts);
+        const txt = rem > 0 ? `距 $${next.amount} 儲值金還差 ${rem.toLocaleString()} pt` : '已達 $1,000 滿月殿堂！';
+        document.getElementById('dashNextTierDesktop').textContent = txt;
+        document.getElementById('dashNextTierMobile').textContent = txt;
+        document.getElementById('dashProgressDesktop').style.width = `${pct}%`;
+        document.getElementById('dashProgressMobile').style.width = `${pct}%`;
+
+        const pb = document.getElementById('prevMonthBanner');
+        if (DateUtil.isWithinTenthWindow() && (m.prevMonthPoints || 0) > 0) {
+          pb.classList.remove('hidden');
+          document.getElementById('prevMonthBannerDesc').textContent = `上月結算 ${(m.prevMonthPoints||0).toLocaleString()} pt 待兌換（截止至本月 10 日）`;
+        } else pb.classList.add('hidden');
+
+        const rec = MemberSystem.getTodayRecords();
+        const cnt = GAMES_CATALOG.filter(g => rec[g.id] !== undefined).length;
+        const earned = GAMES_CATALOG.reduce((s, g) => s + (rec[g.id] || 0), 0) + (rec._bonus ? 100 : 0);
+        document.getElementById('todayPlayedCount').textContent = `${cnt} / ${GAMES_CATALOG.length}`;
+        document.getElementById('todayEarnedPoints').textContent = `+${earned}`;
+        document.getElementById('todayBonusBadge').classList.toggle('hidden', !rec._bonus);
+      },
+
+      setDifficulty(diff, sound = true) {
+        if (sound) SoundEngine.playClick();
+        this.difficulty = diff;
+        ['easy', 'medium', 'hard'].forEach(d => {
+          const el = document.getElementById(`diff-${d}`);
+          el.classList.toggle('border-champagne-400', d === diff);
+          el.classList.toggle('bg-white', d === diff);
+          el.classList.toggle('shadow-md', d === diff);
+          el.classList.toggle('border-transparent', d !== diff);
+          el.classList.toggle('bg-white/60', d !== diff);
+        });
+        this.renderGameGrid();
+        if (this.currentGameId && !document.getElementById('introView').classList.contains('hidden')) this.renderIntroDiffs();
+      },
+
+      renderGameGrid() {
+        document.getElementById('gameGrid').innerHTML = GAMES_CATALOG.map(g => {
+          const played = MemberSystem.hasPlayedToday(g.id), pts = MemberSystem.getTodayScore(g.id);
+          return `
+            <div class="glass-card ${played ? 'locked-card' : 'cursor-pointer'} rounded-3xl p-4 sm:p-5 flex flex-col justify-between"
+                 onclick="${played ? `App.showToast('今日已完成此遊戲，明日 00:00 解鎖（或於後台重置）')` : `App.openIntro('${g.id}')`}">
+              <div>
+                <div class="flex items-start justify-between mb-3">
+                  <div class="w-14 h-14 shrink-0">${SVG_ICONS[g.icon]}</div>
+                  <div class="text-right">
+                    ${played
+                      ? `<span class="inline-block px-2 py-0.5 rounded-full bg-champagne-400 text-white text-[10px] font-bold">✓ 今日已完成 (+${pts}pt)</span>`
+                      : `<span class="inline-block px-2 py-0.5 rounded-full bg-sakura-50 border border-sakura-200 text-[10px] font-bold text-sakura-500">${g.tag}</span>
+                         <div class="text-[11px] text-champagne-500 font-bold mt-1">上限 ${DIFF_CAPS[this.difficulty]} pt</div>`}
+                  </div>
+                </div>
+                <h3 class="font-serif font-bold text-base sm:text-lg text-plum mb-1">${g.title}</h3>
+                <p class="text-xs text-plum/70 leading-relaxed mb-4">${g.desc}</p>
+              </div>
+              ${played
+                ? `<button disabled class="w-full py-2.5 rounded-2xl bg-champagne-200/70 text-plum/60 text-xs font-bold">明日 00:00 自動解鎖</button>`
+                : `<button class="w-full py-2.5 rounded-2xl btn-sakura shimmer-btn text-xs sm:text-sm font-bold">進入遊戲挑戰 →</button>`}
+            </div>`;
+        }).join('');
+      },
+
+      openIntro(gameId) {
+        SoundEngine.playClick(); this.currentGameId = gameId;
+        const g = GAMES_CATALOG.find(x => x.id === gameId);
+        document.getElementById('lobbyView').classList.add('hidden');
+        document.getElementById('gameStageView').classList.add('hidden');
+        document.getElementById('introView').classList.remove('hidden');
+        document.getElementById('introIconSlot').innerHTML = SVG_ICONS[g.icon];
+        document.getElementById('introGameTitle').textContent = g.title;
+        document.getElementById('introRuleText').textContent = g.rules;
+        this.renderIntroDiffs();
+      },
+
+      renderIntroDiffs() {
+        const g = GAMES_CATALOG.find(x => x.id === this.currentGameId);
+        document.getElementById('introDiffGrid').innerHTML = ['easy', 'medium', 'hard'].map(d => `
+          <button onclick="App.setDifficulty('${d}')" class="p-2.5 rounded-2xl border-2 text-center transition-all ${this.difficulty === d ? 'border-champagne-300 bg-champagne-400/25 text-white scale-[1.03]' : 'border-white/15 bg-white/5 text-sakura-200'}">
+            <div class="font-serif font-bold text-sm">${DIFF_NAMES[d]}</div>
+            <div class="text-[11px] font-mono text-champagne-300 mt-0.5">上限 ${DIFF_CAPS[d]} pt</div>
+          </button>`).join('');
+        document.getElementById('introDiffDetail').textContent = g.diffDesc[this.difficulty];
+      },
+
+      launchRealGame() {
+        SoundEngine.playMatch(); this.cleanupActiveGame();
+        const g = GAMES_CATALOG.find(x => x.id === this.currentGameId);
+        const cap = DIFF_CAPS[this.difficulty];
+
+        SoundEngine.setMode('game');
+        document.getElementById('introView').classList.add('hidden');
+        document.getElementById('gameStageView').classList.remove('hidden');
+        document.getElementById('stageGameTitle').textContent = g.title;
+        document.getElementById('stageDiffBadge').textContent = `${DIFF_NAMES[this.difficulty]} (上限 ${cap} pt)`;
+        document.getElementById('stageScoreDisplay').textContent = '0 pt';
+        document.getElementById('stageProgressBar').style.width = '0%';
+
+        const container = document.getElementById('gameContainer');
+        container.innerHTML = '';
+
+        const api = {
+          difficulty: this.difficulty,
+          cap,
+          container,
+          setScore: (pts) => {
+            const clamped = Math.min(cap, Math.max(0, Math.round(pts)));
+            document.getElementById('stageScoreDisplay').textContent = `${clamped} pt`;
+            document.getElementById('stageProgressBar').style.width = `${Math.min(100, (clamped / cap) * 100)}%`;
+            return clamped;
+          },
+          setSubMetric: (txt) => { document.getElementById('stageSubMetric').textContent = txt; },
+          setBadge: (txt) => { document.getElementById('stageExtraBadge').textContent = txt; },
+          setHint: (txt) => { document.getElementById('stageHint').textContent = txt; },
+          shake: () => { container.classList.remove('shake'); void container.offsetWidth; container.classList.add('shake'); },
+          win: (finalPts, stats = '') => VictoryCeremony.show(g.id, g.title, Math.min(cap, Math.max(5, Math.round(finalPts))), stats)
+        };
+
+        const engines = {
+          wheel: Game_LuckyWheel,
+          chest: Game_MysteryChest,
+          scratch: Game_GoldenScratch,
+          memory: Game_MemoryFlip,
+          reflex: Game_SpeedReflex,
+          target: Game_PrecisionTarget,
+          slot: Game_LuckySlot,
+          crystal: Game_CrystalMine
+        };
+        this.activeCleanup = engines[g.id](api);
+      },
+
+      cleanupActiveGame() { if (typeof this.activeCleanup === 'function') { this.activeCleanup(); this.activeCleanup = null; } },
+
+      goHome() {
+        this.cleanupActiveGame(); SoundEngine.setMode('lobby');
+        ['introView', 'gameStageView'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        document.getElementById('lobbyView').classList.remove('hidden');
+        this.refreshAllUI();
+      },
+
+      openRedeemCenter(tab = 'catalog') {
+        SoundEngine.playClick();
+        const m = MemberSystem.currentMember;
+        document.getElementById('rcMemberName').textContent = m.name;
+        document.getElementById('rcMonthLabel').textContent = DateUtil.formatMonthCN(m.currentMonthKey);
+        document.getElementById('rcAvailablePts').textContent = (m.currentMonthPoints || 0).toLocaleString();
+        document.getElementById('redeemCenterModal').classList.remove('hidden');
+        this.switchRedeemTab(tab);
+      },
+      closeRedeemCenter() { SoundEngine.playClick(); document.getElementById('redeemCenterModal').classList.add('hidden'); },
+      switchRedeemTab(tab) {
+        this.redeemTab = tab;
+        ['catalog', 'prev', 'myVouchers'].forEach(t => {
+          document.getElementById(`rcTab-${t}`).className = t === tab ? 'px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-champagne-400 text-plum bg-white' : 'px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-bold text-plum/60';
+        });
+        this.renderRedeemBody();
+      },
+      renderRedeemBody() {
+        const body = document.getElementById('redeemCenterBody'), m = MemberSystem.currentMember;
+        if (this.redeemTab === 'myVouchers') {
+          const mine = this.redemptions.filter(v => v.memberId === m.id);
+          body.innerHTML = mine.length ? mine.map(v => `<div class="glass-card rounded-2xl p-4 flex justify-between items-center"><div><div class="text-xs font-mono text-plum/60">${v.serial}</div><div class="font-serif font-bold text-plum">${v.prizeTitle}</div><span class="text-[11px] font-bold ${v.status==='已核銷'?'text-emerald-600':'text-champagne-500'}">${v.status}</span></div><button onclick="App.openVoucherModal('${v.id}')" class="px-4 py-2 rounded-xl btn-sakura text-xs font-bold">開啟獎勵券</button></div>`).join('') : `<div class="py-10 text-center text-sm text-plum/50">尚無已兌換的儲值金獎勵券</div>`;
+          return;
+        }
+        const isPrev = this.redeemTab === 'prev', pool = isPrev ? (m.prevMonthPoints || 0) : (m.currentMonthPoints || 0), ok10 = !isPrev || DateUtil.isWithinTenthWindow();
+        body.innerHTML = [...this.prizes].sort((a,b)=>a.cost-b.cost).map(p => {
+          const can = ok10 && pool >= p.cost;
+          return `<div class="glass-card rounded-2xl p-4 flex justify-between items-center gap-3"><div><span class="text-[11px] font-bold text-sakura-500">${p.badge}</span><div class="font-serif font-bold text-plum">${p.title}</div><div class="text-xs text-plum/70">${p.desc}</div></div><div class="text-right shrink-0"><div class="font-mono font-bold text-champagne-500">${p.cost.toLocaleString()} pt</div>${can ? `<button onclick="App.redeemPrize('${p.id}',${isPrev})" class="mt-1 px-4 py-1.5 rounded-xl btn-gold text-xs font-bold">兌換 $${p.amount}</button>` : `<button disabled class="mt-1 px-3 py-1.5 rounded-xl bg-sakura-100 text-plum/50 text-xs font-bold">還差 ${Math.max(0,p.cost-pool).toLocaleString()} pt</button>`}</div></div>`;
+        }).join('');
+      },
+      redeemPrize(id, isPrev) {
+        const p = this.prizes.find(x => x.id === id), m = MemberSystem.currentMember;
+        if (!p) return;
+        if (isPrev) m.prevMonthPoints -= p.cost; else m.currentMonthPoints -= p.cost;
+        LocalDB.saveMember(m);
+        const now = new Date(), mk = isPrev ? m.prevMonthKey : m.currentMonthKey;
+        const v = { id: `v_${Date.now()}`, serial: `CORIN-${now.getFullYear()}-${Math.floor(1000+Math.random()*9000)}`, timestamp: `${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()} ${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}`, memberId: m.id, memberName: `${m.name} (${m.phone})`, prizeTitle: p.title, prizeDesc: p.desc, prizeBadge: p.badge, cost: p.cost, accMonth: DateUtil.formatMonthCN(mk), deadline: DateUtil.getNextMonthTenthDeadline(mk), status: '待核銷' };
+        LocalDB.saveRedemption(v); this.refreshAllUI(); this.renderRedeemBody(); this.openVoucherModal(v.id, true);
+      },
+      openVoucherModal(id, cel = false) {
+        const v = this.redemptions.find(x => x.id === id); if (!v) return;
+        this.activeVoucher = v; if (cel) { SoundEngine.playVictoryFanfare(); CelebrationFX.start(true); }
+        document.getElementById('vBadge').textContent = v.prizeBadge; document.getElementById('vTitle').textContent = v.prizeTitle; document.getElementById('vDesc').textContent = v.prizeDesc;
+        document.getElementById('vCost').textContent = `消耗 ${v.cost.toLocaleString()} pt`; document.getElementById('vAccMonth').textContent = `${v.accMonth} 累計`;
+        document.getElementById('vDeadline').textContent = v.deadline; document.getElementById('vSerial').textContent = v.serial; document.getElementById('vMember').textContent = v.memberName; document.getElementById('vTimestamp').textContent = v.timestamp;
+        const st = v.status === '已核銷';
+        document.getElementById('hankoStampEl').classList.toggle('hidden', !st);
+        const btn = document.getElementById('voucherRedeemBtn'); btn.disabled = st; btn.textContent = st ? '已核銷兌換完成' : '美容師現場核銷蓋章';
+        document.getElementById('voucherModal').classList.remove('hidden');
+      },
+      stampCurrentVoucher() {
+        if (!this.activeVoucher || this.activeVoucher.status === '已核銷') return;
+        this.activeVoucher.status = '已核銷'; SoundEngine.playStamp();
+        document.getElementById('hankoStampEl').classList.remove('hidden');
+        document.getElementById('voucherRedeemBtn').disabled = true; document.getElementById('voucherRedeemBtn').textContent = '已核銷兌換完成';
+        LocalDB.markVoucherRedeemed(this.activeVoucher.id);
+      },
+      closeVoucherModal() { SoundEngine.playClick(); CelebrationFX.stop(); document.getElementById('voucherModal').classList.add('hidden'); },
+      showToast(msg) { const el = document.getElementById('toastEl'); el.textContent = msg; el.style.opacity = '1'; setTimeout(() => el.style.opacity = '0', 2500); }
+    };
+
+    /* ==========================================================================
+       9. 八款精品商業手遊核心引擎（獨立模組化、真實物理與特效）
+       ========================================================================== */
+
+    // 1. 幸運大轉盤 (Lucky Spin)
+    function Game_LuckyWheel(api) {
+      const cfg = { easy: { spins: 3, vals: [15, 25, 10, 30, 15, 20, 12, 25] }, medium: { spins: 2, vals: [20, 45, 15, 55, 25, 35, 20, 50] }, hard: { spins: 1, vals: [30, 90, 40, 140, 50, 110, 45, 120] } }[api.difficulty];
+      const colors = ['#582875', '#D46281', '#311447', '#C89B58', '#4A1F66', '#E78DA5', '#240E36', '#B08D22'];
+      let spinsLeft = cfg.spins, totalPts = 0, angle = 0, vel = 0, spinning = false, winIdx = -1, lastSeg = -1, pointerKick = 0, rafId = null, ended = false;
+
+      api.setHint('點擊中央「啟動轉盤」感受真實物理加速與減速，指針停駐處即為獲得積分！');
+      api.setBadge(`剩餘 ${spinsLeft} 次`); api.setSubMetric(`剩餘 ${spinsLeft} 轉`);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'flex flex-col items-center justify-center p-3 w-full gap-3';
+      const canvas = document.createElement('canvas');
+      canvas.width = 340; canvas.height = 340; canvas.className = 'w-[300px] h-[300px] sm:w-[340px] sm:h-[340px]';
+      const btn = document.createElement('button');
+      btn.className = 'px-8 py-3 rounded-2xl btn-gold shimmer-btn font-serif font-bold text-base tracking-widest shadow-xl';
+      btn.textContent = '啟動幸運轉盤';
+      wrap.appendChild(canvas); wrap.appendChild(btn); api.container.appendChild(wrap);
+      const ctx = canvas.getContext('2d'), cx = 170, cy = 170, R = 142;
+
+      btn.addEventListener('click', () => {
+        if (spinning || spinsLeft <= 0 || ended) return;
+        SoundEngine.playClick();
+        spinsLeft--; spinning = true; winIdx = -1;
+        vel = 0.36 + Math.random() * 0.16;
+        btn.disabled = true; btn.classList.add('opacity-50');
+        api.setBadge(`旋轉中...`); api.setSubMetric(`剩餘 ${spinsLeft} 轉`);
+      });
+
+      function draw() {
+        if (ended) return;
+        ctx.clearRect(0, 0, 340, 340);
+
+        if (spinning) {
+          angle += vel; vel *= 0.986;
+          const seg = Math.floor((((Math.PI * 1.5 - angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / (Math.PI / 4));
+          if (seg !== lastSeg) { lastSeg = seg; pointerKick = 0.32; SoundEngine.playTick(); }
+          if (vel < 0.0022) {
+            spinning = false; vel = 0; winIdx = seg;
+            const won = cfg.vals[winIdx];
+            totalPts = api.setScore(totalPts + won);
+            SoundEngine.playMatch();
+            api.setBadge(`命中 +${won} pt!`);
+            if (spinsLeft > 0) {
+              btn.disabled = false; btn.classList.remove('opacity-50'); btn.textContent = `再轉一次 (剩 ${spinsLeft} 次)`;
+            } else {
+              ended = true; setTimeout(() => api.win(totalPts, `完成 ${cfg.spins} 次幸運輪盤挑戰`), 1100);
+            }
+          }
+        }
+        pointerKick *= 0.82;
+
+        // 3D 金屬外框
+        const rimGrad = ctx.createLinearGradient(20, 20, 320, 320);
+        rimGrad.addColorStop(0, '#FFF8E5'); rimGrad.addColorStop(0.4, '#D4AF37'); rimGrad.addColorStop(0.7, '#7A561E'); rimGrad.addColorStop(1, '#F3E5AB');
+        ctx.beginPath(); ctx.arc(cx, cy, R + 16, 0, Math.PI * 2); ctx.fillStyle = rimGrad; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, Math.PI * 2); ctx.fillStyle = '#1C0A2B'; ctx.fill();
+
+        // 環繞發光燈珠
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2;
+          const on = Math.floor(Date.now() / 220 + i) % 2 === 0;
+          ctx.beginPath(); ctx.arc(cx + Math.cos(a) * (R + 10), cy + Math.sin(a) * (R + 10), 4, 0, Math.PI * 2);
+          ctx.fillStyle = on ? '#FFF9E6' : '#8F652D'; ctx.fill();
+        }
+
+        // 8 個扇區
+        const step = Math.PI / 4;
+        for (let i = 0; i < 8; i++) {
+          const a0 = angle + i * step, a1 = a0 + step;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a0, a1); ctx.closePath();
+          ctx.fillStyle = colors[i]; ctx.fill();
+          if (winIdx === i) {
+            ctx.fillStyle = `rgba(255, 246, 210, ${0.28 + Math.sin(Date.now() * 0.015) * 0.18})`; ctx.fill();
+          }
+          ctx.strokeStyle = '#F3E5AB'; ctx.lineWidth = 2; ctx.stroke();
+
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(a0 + step / 2);
+          ctx.fillStyle = '#FFF'; ctx.font = 'bold 16px monospace'; ctx.textAlign = 'right';
+          ctx.fillText(`+${cfg.vals[i]}`, R - 18, 6);
+          ctx.fillStyle = '#F3E5AB'; ctx.beginPath(); ctx.arc(R - 68, 0, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+
+        // 中心金屬軸蓋
+        ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.fillStyle = rimGrad; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2); ctx.fillStyle = '#311447'; ctx.fill();
+        ctx.fillStyle = '#F3E5AB'; ctx.font = 'bold 11px serif'; ctx.textAlign = 'center'; ctx.fillText('CORIN', cx, cy + 4);
+
+        // 頂部金屬指針（含撥動震動）
+        ctx.save(); ctx.translate(cx, 18); ctx.rotate(-pointerKick);
+        ctx.beginPath(); ctx.moveTo(-12, -4); ctx.lineTo(12, -4); ctx.lineTo(0, 28); ctx.closePath();
+        ctx.fillStyle = '#FFF6E0'; ctx.strokeStyle = '#B08D22'; ctx.lineWidth = 2.5; ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        rafId = requestAnimationFrame(draw);
+      }
+      draw();
+      return () => { ended = true; cancelAnimationFrame(rafId); };
+    }
+
+    // 2. 神秘禮物箱 (Mystery Treasure Chest)
+    function Game_MysteryChest(api) {
+      const cfg = { easy: { count: 6, picks: 3, pool: [12, 18, 20, 22, 25, 30] }, medium: { count: 8, picks: 3, pool: [18, 22, 28, 32, 35, 40, 45, 50] }, hard: { count: 9, picks: 2, pool: [25, 35, 45, 55, 65, 75, 85, 100, 140] } }[api.difficulty];
+      const rewards = [...cfg.pool].sort(() => Math.random() - 0.5);
+      let picksLeft = cfg.picks, totalPts = 0, locked = false;
+
+      api.setHint(`點選 ${cfg.picks} 座 3D 雕刻神秘寶箱，開啟瞬間射出金色光束揭曉隱藏寶石！`);
+      api.setBadge(`可開啟 ${picksLeft} 座`); api.setSubMetric(`剩餘 ${picksLeft} 次`);
+
+      const chestClosedSVG = (id) => `<svg viewBox="0 0 120 110" class="w-20 h-20 drop-shadow-[0_6px_12px_rgba(212,175,55,0.4)]"><defs><linearGradient id="cg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF6E0"/><stop offset="50%" stop-color="#D4AF37"/><stop offset="100%" stop-color="#7A561E"/></linearGradient></defs><rect x="16" y="48" width="88" height="48" rx="10" fill="#3B1754" stroke="url(#cg${id})" stroke-width="5"/><path d="M14,50 C14,22 106,22 106,50 Z" fill="#D46281" stroke="url(#cg${id})" stroke-width="4.5"/><rect x="52" y="42" width="16" height="22" rx="4" fill="url(#cg${id})"/><circle cx="60" cy="53" r="3.5" fill="#1C0A2B"/></svg>`;
+      const chestOpenSVG = (id) => `<svg viewBox="0 0 120 110" class="w-20 h-20"><defs><linearGradient id="co${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF6E0"/><stop offset="100%" stop-color="#B08D22"/></linearGradient></defs><polygon points="24,52 96,52 116,4 4,4" fill="rgba(243,229,171,0.45)"/><rect x="16" y="52" width="88" height="46" rx="10" fill="#3B1754" stroke="url(#co${id})" stroke-width="5"/><path d="M16,52 L22,22 L98,22 L104,52 Z" fill="#9E3A5E" stroke="url(#co${id})" stroke-width="3.5"/></svg>`;
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-3 gap-3 sm:gap-4 p-4 w-full max-w-lg';
+      api.container.appendChild(grid);
+
+      rewards.forEach((pts, idx) => {
+        const card = document.createElement('button');
+        card.className = 'relative rounded-2xl p-3 bg-white/5 hover:bg-white/10 border border-champagne-300/35 flex flex-col items-center justify-center min-h-[118px] transition-all active:scale-95';
+        card.innerHTML = `<div class="chest-art">${chestClosedSVG(idx)}</div><span class="text-[11px] font-bold text-champagne-200 mt-1">神秘寶箱 #${idx+1}</span>`;
+        let opened = false;
+
+        card.addEventListener('click', () => {
+          if (opened || locked || picksLeft <= 0) return;
+          opened = true; locked = true; picksLeft--;
+          SoundEngine.playClick();
+          card.querySelector('.chest-art').classList.add('chest-shaking');
+          api.setSubMetric(`剩餘 ${picksLeft} 次`);
+
+          setTimeout(() => {
+            SoundEngine.playMatch();
+            totalPts = api.setScore(totalPts + pts);
+            card.className = 'relative rounded-2xl p-3 bg-champagne-400/20 border-2 border-champagne-300 flex flex-col items-center justify-center min-h-[118px] shadow-[0_0_24px_rgba(212,175,55,0.45)]';
+            card.innerHTML = `
+              <div class="relative flex flex-col items-center">
+                <div class="absolute -top-3 reward-float flex flex-col items-center">${GEM_SVGS[idx % GEM_SVGS.length]}<span class="font-mono font-black text-sm text-champagne-200 bg-royal-900/90 px-2 rounded-full border border-champagne-300">+${pts} pt</span></div>
+                ${chestOpenSVG(idx)}
+              </div>`;
+            api.setBadge(`開啟獲得 +${pts} pt`);
+            locked = false;
+            if (picksLeft <= 0) setTimeout(() => api.win(totalPts, `開啟 ${cfg.picks} 座神秘寶箱`), 950);
+          }, 420);
+        });
+        grid.appendChild(card);
+      });
+      return () => {};
+    }
+
+    // 3. 黃金刮刮樂 (Golden Scratch Card)
+    function Game_GoldenScratch(api) {
+      const cfg = { easy: { min: 35, max: 60 }, medium: { min: 60, max: 95 }, hard: { min: 90, max: 140 } }[api.difficulty];
+      const prizePts = Math.round((cfg.min + Math.random() * (cfg.max - cfg.min)) / 5) * 5;
+      let revealed = false, scratching = false, lastSound = 0;
+
+      api.setHint('使用手指或滑鼠刮除香檳金箔塗層，刮除達 55% 即自動閃光揭曉大獎！');
+      api.setBadge('刮除進度 0%'); api.setSubMetric('目標 55%');
+
+      const wrap = document.createElement('div');
+      wrap.className = 'relative w-[300px] sm:w-[340px] h-[230px] rounded-3xl overflow-hidden border-4 border-champagne-300 shadow-[0_0_30px_rgba(212,175,55,0.4)] select-none';
+      wrap.innerHTML = `
+        <div class="absolute inset-0 bg-gradient-to-br from-royal-800 via-royal-900 to-royal-950 flex flex-col items-center justify-center p-4 text-center">
+          <div class="w-16 h-16 mb-1">${SVG_ICONS.trophy}</div>
+          <div class="text-xs tracking-widest text-champagne-300 font-bold">CORIN BEAUTY 尊榮刮刮賞</div>
+          <div class="font-mono text-4xl font-black text-champagne-200 mt-1">+${prizePts} pt</div>
+        </div>
+        <canvas id="scratchLayer" width="340" height="230" class="absolute inset-0 w-full h-full game-touch-area cursor-crosshair"></canvas>`;
+      api.container.appendChild(wrap);
+
+      const canvas = wrap.querySelector('#scratchLayer'), ctx = canvas.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 340, 230);
+      g.addColorStop(0, '#FFF6E0'); g.addColorStop(0.35, '#DFB97A'); g.addColorStop(0.65, '#B08D22'); g.addColorStop(1, '#F5D8A0');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 340, 230);
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1;
+      for (let i = -230; i < 340; i += 14) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 230, 230); ctx.stroke(); }
+      ctx.fillStyle = '#582875'; ctx.font = 'bold 20px serif'; ctx.textAlign = 'center';
+      ctx.fillText('CORIN BEAUTY', 170, 108);
+      ctx.font = 'bold 13px sans-serif'; ctx.fillText('請刮開香檳金箔塗層', 170, 134);
+
+      function scratchAt(e) {
+        if (revealed) return;
+        const r = canvas.getBoundingClientRect();
+        const x = (e.clientX - r.left) * (340 / r.width), y = (e.clientY - r.top) * (230 / r.height);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath(); ctx.arc(x, y, 24, 0, Math.PI * 2); ctx.fill();
+        if (Date.now() - lastSound > 90) { SoundEngine.playScratch(); lastSound = Date.now(); }
+        checkPercent();
+      }
+
+      function checkPercent() {
+        const data = ctx.getImageData(0, 0, 340, 230).data;
+        let cleared = 0, total = 0;
+        for (let i = 3; i < data.length; i += 64) { total++; if (data[i] < 128) cleared++; }
+        const pct = Math.round((cleared / total) * 100);
+        api.setBadge(`刮除進度 ${pct}%`);
+        document.getElementById('stageProgressBar').style.width = `${Math.min(100, (pct / 55) * 100)}%`;
+        if (pct >= 55 && !revealed) {
+          revealed = true;
+          ctx.clearRect(0, 0, 340, 230);
+          api.setScore(prizePts);
+          SoundEngine.playMatch();
+          setTimeout(() => api.win(prizePts, `刮除進度達 ${pct}%・完整揭曉金箔大獎`), 750);
+        }
+      }
+
+      canvas.addEventListener('pointerdown', (e) => { scratching = true; scratchAt(e); });
+      canvas.addEventListener('pointermove', (e) => { if (scratching) scratchAt(e); });
+      const onUp = () => { scratching = false; };
+      window.addEventListener('pointerup', onUp);
+      return () => window.removeEventListener('pointerup', onUp);
+    }
+
+    // 4. 記憶翻牌 (Memory Flip)
+    function Game_MemoryFlip(api) {
+      const cfg = { easy: { cols: 4, pairs: 6, time: 65 }, medium: { cols: 4, pairs: 8, time: 75 }, hard: { cols: 5, pairs: 10, time: 85 } }[api.difficulty];
+      let timeLeft = cfg.time, matched = 0, combo = 0, rawScore = 0, flipped = [], locked = false, ended = false;
+      const deck = [...Array(cfg.pairs).keys(), ...Array(cfg.pairs).keys()].sort(() => Math.random() - 0.5);
+
+      api.setHint('翻開兩張相同美肌寶石進行配對，連續成功將觸發 Combo 高倍加成！');
+      api.setBadge(`配對 0/${cfg.pairs}`); api.setSubMetric(`${timeLeft}s`);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid gap-2 sm:gap-2.5 p-3 w-full max-w-md';
+      grid.style.gridTemplateColumns = `repeat(${cfg.cols}, minmax(0, 1fr))`;
+      api.container.appendChild(grid);
+
+      deck.forEach(symIdx => {
+        const card = document.createElement('div');
+        card.className = 'flip-card aspect-square';
+        card.innerHTML = `<div class="flip-card-inner"><div class="flip-card-front"><div class="w-8 h-8 opacity-90">${SVG_ICONS.crest}</div></div><div class="flip-card-back">${GEM_SVGS[symIdx]}</div></div>`;
+        card.addEventListener('click', () => {
+          if (ended || locked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+          SoundEngine.playClick(); card.classList.add('flipped'); flipped.push({ card, symIdx });
+          if (flipped.length === 2) {
+            locked = true; const [a, b] = flipped;
+            if (a.symIdx === b.symIdx) {
+              setTimeout(() => {
+                a.card.classList.add('matched'); b.card.classList.add('matched');
+                matched++; combo++;
+                rawScore += (api.cap / cfg.pairs) * (0.85 + Math.min(combo, 5) * 0.12);
+                api.setScore(rawScore); SoundEngine.playSparkle(combo);
+                api.setBadge(combo >= 2 ? `COMBO x${combo}!` : `配對 ${matched}/${cfg.pairs}`);
+                flipped = []; locked = false;
+                if (matched === cfg.pairs) { ended = true; setTimeout(() => api.win(rawScore + timeLeft * 0.3, `完成 ${cfg.pairs} 組配對・剩餘 ${Math.ceil(timeLeft)} 秒`), 500); }
+              }, 220);
+            } else {
+              setTimeout(() => {
+                a.card.classList.remove('flipped'); b.card.classList.remove('flipped');
+                combo = 0; api.setBadge(`配對 ${matched}/${cfg.pairs}`); SoundEngine.playError();
+                flipped = []; locked = false;
+              }, 560);
+            }
+          }
+        });
+        grid.appendChild(card);
+      });
+
+      const tInt = setInterval(() => {
+        if (ended) return; timeLeft -= 0.1; api.setSubMetric(`${Math.max(0, Math.ceil(timeLeft))}s`);
+        if (timeLeft <= 0) { ended = true; api.win(rawScore, `成功配對 ${matched}/${cfg.pairs} 組`); }
+      }, 100);
+      return () => { ended = true; clearInterval(tInt); };
+    }
+
+    // 5. 極速反應王 (Speed Reflex King)
+    function Game_SpeedReflex(api) {
+      const cfg = { easy: { time: 30, spawnMs: 880, lifeMs: 1450, trap: 0.18 }, medium: { time: 35, spawnMs: 680, lifeMs: 1150, trap: 0.25 }, hard: { time: 40, spawnMs: 520, lifeMs: 920, trap: 0.32 } }[api.difficulty];
+      let timeLeft = cfg.time, score = 0, combo = 0, hits = 0, ended = false, started = false, rafId = null, spawnTimer = null;
+      const targets = [], fx = [];
+
+      api.setHint('3-2-1 倒數後快速點擊發光水晶櫻花，避開紫色 UV 陷阱！');
+      api.setBadge('準備倒數'); api.setSubMetric(`${timeLeft}s`);
+
+      const canvas = document.createElement('canvas');
+      canvas.className = 'w-full h-[400px] game-touch-area block cursor-pointer';
+      api.container.appendChild(canvas);
+      const w = api.container.clientWidth || 360, h = 400; canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      // 3-2-1-GO 倒數
+      let cd = 3;
+      const cdInt = setInterval(() => {
+        if (ended) return;
+        SoundEngine.playTick(); cd--;
+        if (cd < 0) { clearInterval(cdInt); started = true; SoundEngine.playMatch(); api.setBadge('GO!'); spawn(); }
+      }, 700);
+
+      function spawn() {
+        if (ended) return;
+        const isTrap = Math.random() < cfg.trap;
+        targets.push({ x: 42 + Math.random() * (w - 84), y: 42 + Math.random() * (h - 84), r: 26, born: Date.now(), life: cfg.lifeMs, isTrap });
+        spawnTimer = setTimeout(spawn, cfg.spawnMs);
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!started || ended) return;
+        const r = canvas.getBoundingClientRect();
+        const x = (e.clientX - r.left) * (w / r.width), y = (e.clientY - r.top) * (h / r.height);
+        for (let i = targets.length - 1; i >= 0; i--) {
+          const t = targets[i];
+          if (Math.hypot(x - t.x, y - t.y) <= t.r + 12) {
+            targets.splice(i, 1);
+            if (t.isTrap) {
+              combo = 0; score = Math.max(0, score - 6); SoundEngine.playError(); api.shake();
+              fx.push({ x: t.x, y: t.y, r: 10, txt: 'UV陷阱 -6', col: '#F43F5E', a: 1 });
+            } else {
+              hits++; combo++; const add = 3.5 + Math.min(combo, 8) * 0.6;
+              score += add; SoundEngine.playSparkle(combo);
+              fx.push({ x: t.x, y: t.y, r: 10, txt: `+${Math.round(add)}`, col: '#F3E5AB', a: 1 });
+            }
+            api.setScore(score); api.setBadge(combo >= 2 ? `COMBO x${combo}` : `命中 ${hits}`);
+            break;
+          }
+        }
+      });
+
+      function loop() {
+        if (ended) return;
+        ctx.clearRect(0, 0, w, h);
+        const now = Date.now();
+        if (!started) {
+          ctx.fillStyle = '#F3E5AB'; ctx.font = '900 72px serif'; ctx.textAlign = 'center';
+          ctx.fillText(cd > 0 ? cd : 'GO!', w / 2, h / 2 + 24);
+        } else {
+          for (let i = targets.length - 1; i >= 0; i--) {
+            const t = targets[i], p = (now - t.born) / t.life;
+            if (p >= 1) { targets.splice(i, 1); continue; }
+            ctx.beginPath(); ctx.arc(t.x, t.y, t.r + (1 - p) * 16, 0, Math.PI * 2);
+            ctx.strokeStyle = t.isTrap ? 'rgba(168,85,247,0.7)' : 'rgba(243,229,171,0.8)'; ctx.lineWidth = 3; ctx.stroke();
+            const grad = ctx.createRadialGradient(t.x - 6, t.y - 6, 3, t.x, t.y, t.r);
+            if (t.isTrap) { grad.addColorStop(0, '#C084FC'); grad.addColorStop(1, '#581C87'); }
+            else { grad.addColorStop(0, '#FFFFFF'); grad.addColorStop(0.5, '#F3B8C8'); grad.addColorStop(1, '#D46281'); }
+            ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2); ctx.fillStyle = grad; ctx.fill();
+            ctx.fillStyle = '#FFF'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(t.isTrap ? 'UV' : '✦', t.x, t.y + 4);
+          }
+        }
+        for (let i = fx.length - 1; i >= 0; i--) {
+          const f = fx[i]; f.r += 2.5; f.a -= 0.04;
+          if (f.a <= 0) { fx.splice(i, 1); continue; }
+          ctx.save(); ctx.globalAlpha = f.a; ctx.strokeStyle = f.col; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = f.col; ctx.font = 'bold 15px monospace'; ctx.textAlign = 'center'; ctx.fillText(f.txt, f.x, f.y - f.r * 0.5); ctx.restore();
+        }
+        rafId = requestAnimationFrame(loop);
+      }
+      loop();
+
+      const tInt = setInterval(() => {
+        if (!started || ended) return;
+        timeLeft -= 0.1; api.setSubMetric(`${Math.max(0, Math.ceil(timeLeft))}s`);
+        if (timeLeft <= 0) { ended = true; api.win(score, `成功擊中 ${hits} 顆水晶目標`); }
+      }, 100);
+      return () => { ended = true; clearInterval(cdInt); clearTimeout(spawnTimer); clearInterval(tInt); cancelAnimationFrame(rafId); };
+    }
+
+    // 6. 精準射擊 (Precision Target Range)
+    function Game_PrecisionTarget(api) {
+      const cfg = { easy: { ammo: 12, spd: 2.2, r: 44 }, medium: { ammo: 14, spd: 3.4, r: 36 }, hard: { ammo: 15, spd: 4.8, r: 29 } }[api.difficulty];
+      let ammo = cfg.ammo, hits = 0, shots = 0, score = 0, ended = false, rafId = null;
+      const fx = [];
+
+      api.setHint('移動準星瞄準立體標靶並點擊射擊，命中紅心十環觸發暴擊高分！');
+      api.setBadge(`彈藥 ${ammo}/${cfg.ammo}`); api.setSubMetric('命中率 0%');
+
+      const canvas = document.createElement('canvas');
+      canvas.className = 'w-full h-[400px] game-touch-area block cursor-crosshair';
+      api.container.appendChild(canvas);
+      const w = api.container.clientWidth || 360, h = 400; canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      const target = { x: w / 2, y: h / 2, vx: cfg.spd, vy: cfg.spd * 0.65, r: cfg.r };
+      const aim = { x: w / 2, y: h / 2 };
+
+      canvas.addEventListener('pointermove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        aim.x = (e.clientX - r.left) * (w / r.width); aim.y = (e.clientY - r.top) * (h / r.height);
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (ended || ammo <= 0) return;
+        const r = canvas.getBoundingClientRect();
+        const x = (e.clientX - r.left) * (w / r.width), y = (e.clientY - r.top) * (h / r.height);
+        aim.x = x; aim.y = y; ammo--; shots++;
+        const d = Math.hypot(x - target.x, y - target.y);
+
+        if (d <= target.r * 0.35) {
+          hits++; const add = api.cap / cfg.ammo * 1.45; score += add; SoundEngine.playMatch();
+          fx.push({ x, y, r: 8, txt: '紅心暴擊!', col: '#F3E5AB', a: 1 });
+        } else if (d <= target.r) {
+          hits++; const add = api.cap / cfg.ammo * 0.85; score += add; SoundEngine.playSparkle(2);
+          fx.push({ x, y, r: 8, txt: '命中!', col: '#F3B8C8', a: 1 });
+        } else {
+          SoundEngine.playError(); fx.push({ x, y, r: 6, txt: 'MISS', col: '#94A3B8', a: 1 });
+        }
+
+        const acc = Math.round((hits / shots) * 100);
+        api.setScore(score); api.setBadge(`彈藥 ${ammo}/${cfg.ammo}`); api.setSubMetric(`命中率 ${acc}%`);
+        if (ammo <= 0) { ended = true; setTimeout(() => api.win(score, `總命中率 ${acc}%（${hits}/${cfg.ammo} 發）`), 650); }
+      });
+
+      function loop() {
+        if (ended) return;
+        ctx.clearRect(0, 0, w, h);
+        // 靶場透視背景線
+        ctx.strokeStyle = 'rgba(229,201,123,0.12)'; ctx.lineWidth = 1;
+        for (let i = 0; i < w; i += 40) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke(); }
+        for (let j = 0; j < h; j += 40) { ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(w, j); ctx.stroke(); }
+
+        target.x += target.vx; target.y += target.vy;
+        if (target.x < target.r + 15 || target.x > w - target.r - 15) target.vx *= -1;
+        if (target.y < target.r + 15 || target.y > h - target.r - 15) target.vy *= -1;
+
+        // 3D 立體標靶
+        [1, 0.68, 0.35].forEach((sc, idx) => {
+          ctx.beginPath(); ctx.arc(target.x, target.y, target.r * sc, 0, Math.PI * 2);
+          ctx.fillStyle = idx === 0 ? '#582875' : (idx === 1 ? '#F8D7E0' : '#D4AF37'); ctx.fill();
+          ctx.strokeStyle = '#FFF'; ctx.lineWidth = 2; ctx.stroke();
+        });
+
+        // 瞄準準星
+        ctx.strokeStyle = 'rgba(243,229,171,0.85)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(aim.x, aim.y, 18, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(aim.x - 24, aim.y); ctx.lineTo(aim.x + 24, aim.y); ctx.moveTo(aim.x, aim.y - 24); ctx.lineTo(aim.x, aim.y + 24); ctx.stroke();
+
+        for (let i = fx.length - 1; i >= 0; i--) {
+          const f = fx[i]; f.r += 2.2; f.a -= 0.04;
+          if (f.a <= 0) { fx.splice(i, 1); continue; }
+          ctx.save(); ctx.globalAlpha = f.a; ctx.strokeStyle = f.col; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = f.col; ctx.font = 'bold 14px serif'; ctx.textAlign = 'center'; ctx.fillText(f.txt, f.x, f.y - f.r * 0.6); ctx.restore();
+        }
+        rafId = requestAnimationFrame(loop);
+      }
+      loop();
+      return () => { ended = true; cancelAnimationFrame(rafId); };
+    }
+
+    // 7. 幸運拉霸 (Lucky Slot Machine)
+    function Game_LuckySlot(api) {
+      const cfg = { easy: { spins: 4, mult: 1 }, medium: { spins: 3, mult: 1.6 }, hard: { spins: 2, mult: 2.6 } }[api.difficulty];
+      const syms = GEM_SVGS.slice(0, 5);
+      let spinsLeft = cfg.spins, totalPts = 0, spinning = false, timers = [];
+
+      api.setHint('點擊「拉動金桿」啟動三軸獨立滾動，出現 2 連或 3 連即觸發雷射連線加倍！');
+      api.setBadge(`剩餘 ${spinsLeft} 次`); api.setSubMetric('準備拉霸');
+
+      const wrap = document.createElement('div');
+      wrap.className = 'w-full max-w-md p-4 flex flex-col items-center gap-4';
+      wrap.innerHTML = `
+        <div class="w-full rounded-3xl p-4 bg-gradient-to-b from-royal-800 to-royal-950 border-4 border-champagne-300 shadow-[0_0_30px_rgba(212,175,55,0.35)] relative">
+          <div class="text-center text-xs font-serif font-bold tracking-[0.25em] text-champagne-200 mb-3">CORIN ROYAL SLOTS</div>
+          <div class="grid grid-cols-3 gap-2.5 relative">
+            <div id="slotLine" class="hidden absolute inset-x-0 top-1/2 -translate-y-1/2 h-1.5 bg-gradient-to-r from-champagne-200 via-white to-champagne-200 shadow-[0_0_16px_#FFF] z-10"></div>
+            ${[0,1,2].map(i=>`<div id="reel${i}" class="h-28 rounded-2xl bg-gradient-to-b from-sakura-50 via-white to-sakura-100 border-2 border-champagne-400 flex items-center justify-center shadow-inner overflow-hidden">${syms[i]}</div>`).join('')}
+          </div>
+        </div>
+        <button id="slotPullBtn" class="px-9 py-3.5 rounded-2xl btn-gold shimmer-btn font-serif font-bold text-base tracking-widest shadow-xl">拉動幸運金桿</button>`;
+      api.container.appendChild(wrap);
+
+      const btn = wrap.querySelector('#slotPullBtn'), line = wrap.querySelector('#slotLine');
+
+      btn.addEventListener('click', () => {
+        if (spinning || spinsLeft <= 0) return;
+        spinning = true; spinsLeft--; line.classList.add('hidden');
+        btn.disabled = true; btn.classList.add('opacity-50');
+        SoundEngine.playClick();
+        api.setBadge('轉軸高速滾動...'); api.setSubMetric(`剩餘 ${spinsLeft} 次`);
+
+        const res = [0, 1, 2].map(() => Math.floor(Math.random() * syms.length));
+        // 稍微提高連線爽感
+        if (Math.random() < 0.45) res[1] = res[0];
+        if (Math.random() < 0.25) res[2] = res[0];
+
+        [0, 1, 2].forEach(idx => {
+          const el = wrap.querySelector(`#reel${idx}`);
+          const iv = setInterval(() => { el.innerHTML = syms[Math.floor(Math.random() * syms.length)]; SoundEngine.playTick(); }, 75);
+          timers.push(iv);
+          const stopT = setTimeout(() => {
+            clearInterval(iv);
+            el.innerHTML = syms[res[idx]];
+            el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 250);
+            SoundEngine.playStamp();
+            if (idx === 2) {
+              let gain = 10;
+              if (res[0] === res[1] && res[1] === res[2]) { gain = Math.round(48 * cfg.mult); line.classList.remove('hidden'); SoundEngine.playMatch(); api.setBadge(`三連大獎 +${gain} pt!`); }
+              else if (res[0] === res[1] || res[1] === res[2] || res[0] === res[2]) { gain = Math.round(22 * cfg.mult); line.classList.remove('hidden'); SoundEngine.playSparkle(3); api.setBadge(`雙連中獎 +${gain} pt!`); }
+              else { gain = Math.round(12 * cfg.mult); api.setBadge(`幸運獎 +${gain} pt`); }
+              totalPts = api.setScore(totalPts + gain);
+              spinning = false;
+              if (spinsLeft > 0) { btn.disabled = false; btn.classList.remove('opacity-50'); btn.textContent = `再次拉動 (剩 ${spinsLeft} 次)`; }
+              else setTimeout(() => api.win(totalPts, `完成 ${cfg.spins} 輪幸運拉霸挑戰`), 950);
+            }
+          }, 900 + idx * 550);
+          timers.push(stopT);
+        });
+      });
+
+      return () => timers.forEach(t => { clearInterval(t); clearTimeout(t); });
+    }
+
+    // 8. 水晶尋寶 (Crystal Mine Treasure)
+    function Game_CrystalMine(api) {
+      const cfg = { easy: { count: 9, stamina: 8, maxGem: 18 }, medium: { count: 12, stamina: 9, maxGem: 28 }, hard: { count: 12, stamina: 8, maxGem: 45 } }[api.difficulty];
+      let stamina = cfg.stamina, totalPts = 0, mined = 0;
+
+      api.setHint('點擊深紫礦洞中的 3D 水晶原石進行開採，碎裂瞬間揭曉隱藏稀有寶石！');
+      api.setBadge(`體力 ${stamina}/${cfg.stamina}`); api.setSubMetric(`已開採 0 處`);
+
+      const crystalSVG = (col1, col2, id) => `<svg viewBox="0 0 80 80" class="w-14 h-14 drop-shadow-[0_0_10px_${col2}]"><defs><linearGradient id="cr${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF"/><stop offset="45%" stop-color="${col1}"/><stop offset="100%" stop-color="${col2}"/></linearGradient></defs><polygon points="40,8 60,34 52,72 28,72 20,34" fill="url(#cr${id})" stroke="#FFF" stroke-width="1.8"/><polygon points="22,36 34,54 24,72 12,62" fill="${col2}" opacity="0.85"/></svg>`;
+      const palettes = [['#FAD4E0', '#D46281'], ['#BAE6FD', '#0284C7'], ['#E9D5FF', '#7E22CE'], ['#FFF6E0', '#D4AF37']];
+
+      const grid = document.createElement('div');
+      grid.className = `grid ${cfg.count === 9 ? 'grid-cols-3' : 'grid-cols-4'} gap-2.5 sm:gap-3 p-4 w-full max-w-lg`;
+      api.container.appendChild(grid);
+
+      for (let i = 0; i < cfg.count; i++) {
+        const pal = palettes[i % palettes.length];
+        const pts = Math.round((cfg.maxGem * (0.35 + Math.random() * 0.65)));
+        const btn = document.createElement('button');
+        btn.className = 'rounded-2xl p-2.5 bg-white/5 hover:bg-white/10 border border-champagne-300/30 flex flex-col items-center justify-center min-h-[96px] transition-all active:scale-90';
+        btn.innerHTML = crystalSVG(pal[0], pal[1], i);
+        let done = false;
+
+        btn.addEventListener('click', () => {
+          if (done || stamina <= 0) return;
+          done = true; stamina--; mined++;
+          SoundEngine.playSparkle(mined);
+          totalPts = api.setScore(totalPts + pts);
+          btn.className = 'rounded-2xl p-2.5 bg-champagne-400/20 border-2 border-champagne-300 flex flex-col items-center justify-center min-h-[96px] shadow-[0_0_18px_rgba(212,175,55,0.45)]';
+          btn.innerHTML = `<div class="reward-float flex flex-col items-center">${GEM_SVGS[i % GEM_SVGS.length]}<span class="font-mono text-xs font-black text-champagne-200">+${pts} pt</span></div>`;
+          api.setBadge(`體力 ${stamina}/${cfg.stamina}`); api.setSubMetric(`已開採 ${mined} 處`);
+          if (stamina <= 0) setTimeout(() => api.win(totalPts, `成功開採 ${mined} 處水晶礦脈`), 850);
+        });
+        grid.appendChild(btn);
+      }
+      return () => {};
+    }
+
+    window.App = App; window.MemberSystem = MemberSystem; window.TermsModal = TermsModal;
+    window.CheckInSystem = CheckInSystem; window.AdminPortal = AdminPortal; window.SoundEngine = SoundEngine; window.VictoryCeremony = VictoryCeremony;
+    window.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
